@@ -101,8 +101,8 @@ mixin _TablexStateMixin<T> on State<Tablex<T>> {
   }
 
   void _updateSeenNonEmptyFields() {
-    final needsTracking = widget._hideEmptyColumns ||
-        widget._columns.any((c) => c.hideIfEmpty);
+    final needsTracking =
+        widget._hideEmptyColumns || widget._columns.any((c) => c.hideIfEmpty);
     if (!needsTracking) return;
     for (final row in _controller.rows) {
       for (final col in widget._columns) {
@@ -124,8 +124,10 @@ mixin _TablexStateMixin<T> on State<Tablex<T>> {
     final order = _controller.state.columnOrder;
     if (order.isEmpty) return widget._columns;
     final byField = {for (final c in widget._columns) c.fieldKey: c};
-    final ordered =
-        order.map((f) => byField[f]).whereType<TablexColumnBase<T>>().toList();
+    final ordered = order
+        .map((f) => byField[f])
+        .whereType<TablexColumnBase<T>>()
+        .toList();
     // Append any columns added after the last reorder.
     for (final col in widget._columns) {
       if (!order.contains(col.fieldKey)) ordered.add(col);
@@ -174,18 +176,14 @@ mixin _TablexStateMixin<T> on State<Tablex<T>> {
           _applyLoadedRowSort(sort?.field, sort?.direction);
           break;
         }
-        // else: pagination footer reacts via _onControllerChanged
+      // else: pagination footer reacts via _onControllerChanged
     }
   }
 
   /// Sorts [widget._staticRows] and replaces the controller's rows.
   /// Used by [_TablexVariant.static_] and [_TablexVariant.select].
   void _applyStaticSort(String? field, TablexSortDirection? direction) {
-    _sortAndReplace(
-      List<T>.from(widget._staticRows ?? []),
-      field,
-      direction,
-    );
+    _sortAndReplace(List<T>.from(widget._staticRows ?? []), field, direction);
   }
 
   /// Sorts whatever rows are currently loaded in the controller in place.
@@ -271,7 +269,8 @@ mixin _TablexStateMixin<T> on State<Tablex<T>> {
           if (!mounted || !_verticalScroll.hasClients) return;
           final target = _verticalScroll.offset - compensation;
           _verticalScroll.jumpTo(
-              target.clamp(0.0, _verticalScroll.position.maxScrollExtent));
+            target.clamp(0.0, _verticalScroll.position.maxScrollExtent),
+          );
         });
       }
 

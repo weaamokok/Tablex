@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../model/column.dart';
 import '../../model/enums.dart';
 import '../../renderer/cell_context.dart';
@@ -42,22 +43,23 @@ class TablexFooterRow<TRow> extends StatelessWidget {
         children: columns
             .where((c) => !c.hide && !hiddenFields.contains(c.fieldKey))
             .map((col) {
-          final w = columnWidths[col.fieldKey] ?? col.width ?? 150.0;
-          if (col.footerRenderer == null) {
-            return SizedBox(width: w);
-          }
-          return SizedBox(
-            width: w,
-            height: density.rowHeight,
-            child: col.footerRenderer!(
-              TablexFooterContext<dynamic>(
-                field: col.fieldKey,
-                allRowData: allRowData,
-                visibleRowData: visibleRowData,
-              ),
-            ),
-          );
-        }).toList(),
+              final w = columnWidths[col.fieldKey] ?? col.width ?? 150.0;
+              if (col.footerRenderer == null) {
+                return SizedBox(width: w);
+              }
+              return SizedBox(
+                width: w,
+                height: density.rowHeight,
+                child: col.footerRenderer!(
+                  TablexFooterContext<dynamic>(
+                    field: col.fieldKey,
+                    allRowData: allRowData,
+                    visibleRowData: visibleRowData,
+                  ),
+                ),
+              );
+            })
+            .toList(),
       ),
     );
   }

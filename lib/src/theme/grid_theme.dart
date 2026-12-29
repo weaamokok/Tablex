@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+
 import 'grid_theme_data.dart';
 
 /// An [InheritedWidget] that propagates a [TablexThemeData] down the tree.

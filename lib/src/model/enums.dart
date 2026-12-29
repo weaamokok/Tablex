@@ -12,15 +12,15 @@ enum TablexDensity {
 
 extension TablexDensityX on TablexDensity {
   double get rowHeight => switch (this) {
-        TablexDensity.comfortable => 66,
-        TablexDensity.standard => 56,
-        TablexDensity.compact => 46,
-      };
+    TablexDensity.comfortable => 66,
+    TablexDensity.standard => 56,
+    TablexDensity.compact => 46,
+  };
   double get headerHeight => switch (this) {
-        TablexDensity.comfortable => 56,
-        TablexDensity.standard => 52,
-        TablexDensity.compact => 44,
-      };
+    TablexDensity.comfortable => 56,
+    TablexDensity.standard => 52,
+    TablexDensity.compact => 44,
+  };
 }
 
 /// Whether a column is pinned to the start or end of the scroll area.
@@ -106,10 +106,7 @@ enum TablexEditDirection {
 }
 
 /// The direction of a column sort.
-enum TablexSortDirection {
-  ascending,
-  descending,
-}
+enum TablexSortDirection { ascending, descending }
 
 /// Operators available for column filters sent to [TablexFetchTask].
 enum TablexFilterOperator {
@@ -132,38 +129,38 @@ extension TablexFilterOperatorX on TablexFilterOperator {
   /// English fallback label. For a localized label use
   /// `tablexStrings(context).filterOperatorLabel(op.labelKey)`.
   String get label => switch (this) {
-        TablexFilterOperator.equals => 'equals',
-        TablexFilterOperator.notEquals => 'not equals',
-        TablexFilterOperator.contains => 'contains',
-        TablexFilterOperator.notContains => 'does not contain',
-        TablexFilterOperator.startsWith => 'starts with',
-        TablexFilterOperator.endsWith => 'ends with',
-        TablexFilterOperator.greaterThan => 'greater than',
-        TablexFilterOperator.greaterThanOrEqual => 'greater than or equal',
-        TablexFilterOperator.lessThan => 'less than',
-        TablexFilterOperator.lessThanOrEqual => 'less than or equal',
-        TablexFilterOperator.between => 'between',
-        TablexFilterOperator.isNull => 'is empty',
-        TablexFilterOperator.isNotNull => 'is not empty',
-      };
+    TablexFilterOperator.equals => 'equals',
+    TablexFilterOperator.notEquals => 'not equals',
+    TablexFilterOperator.contains => 'contains',
+    TablexFilterOperator.notContains => 'does not contain',
+    TablexFilterOperator.startsWith => 'starts with',
+    TablexFilterOperator.endsWith => 'ends with',
+    TablexFilterOperator.greaterThan => 'greater than',
+    TablexFilterOperator.greaterThanOrEqual => 'greater than or equal',
+    TablexFilterOperator.lessThan => 'less than',
+    TablexFilterOperator.lessThanOrEqual => 'less than or equal',
+    TablexFilterOperator.between => 'between',
+    TablexFilterOperator.isNull => 'is empty',
+    TablexFilterOperator.isNotNull => 'is not empty',
+  };
 
   /// Slang translation key — pass to
   /// `tablexStrings(context).filterOperatorLabel(op.labelKey)`.
   String get labelKey => switch (this) {
-        TablexFilterOperator.equals => 'equals',
-        TablexFilterOperator.notEquals => 'notEquals',
-        TablexFilterOperator.contains => 'contains',
-        TablexFilterOperator.notContains => 'notContains',
-        TablexFilterOperator.startsWith => 'startsWith',
-        TablexFilterOperator.endsWith => 'endsWith',
-        TablexFilterOperator.greaterThan => 'greaterThan',
-        TablexFilterOperator.greaterThanOrEqual => 'greaterThanOrEqual',
-        TablexFilterOperator.lessThan => 'lessThan',
-        TablexFilterOperator.lessThanOrEqual => 'lessThanOrEqual',
-        TablexFilterOperator.between => 'between',
-        TablexFilterOperator.isNull => 'isEmpty',
-        TablexFilterOperator.isNotNull => 'isNotEmpty',
-      };
+    TablexFilterOperator.equals => 'equals',
+    TablexFilterOperator.notEquals => 'notEquals',
+    TablexFilterOperator.contains => 'contains',
+    TablexFilterOperator.notContains => 'notContains',
+    TablexFilterOperator.startsWith => 'startsWith',
+    TablexFilterOperator.endsWith => 'endsWith',
+    TablexFilterOperator.greaterThan => 'greaterThan',
+    TablexFilterOperator.greaterThanOrEqual => 'greaterThanOrEqual',
+    TablexFilterOperator.lessThan => 'lessThan',
+    TablexFilterOperator.lessThanOrEqual => 'lessThanOrEqual',
+    TablexFilterOperator.between => 'between',
+    TablexFilterOperator.isNull => 'isEmpty',
+    TablexFilterOperator.isNotNull => 'isNotEmpty',
+  };
 
   /// Whether this operator expects a [TablexColumnFilter.value].
   bool get requiresValue =>

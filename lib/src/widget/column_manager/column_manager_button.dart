@@ -1,6 +1,7 @@
 import 'dart:math' show pi;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../controller/controller.dart';
 import '../../model/column.dart';
 import '../../model/enums.dart';
@@ -87,7 +88,8 @@ class TablexColumnManagerButton<TRow> extends StatelessWidget {
     TablexColumnBase<TRow> column,
     bool isVisible,
     VoidCallback onToggle,
-  )? columnTileBuilder;
+  )?
+  columnTileBuilder;
 
   /// Optional builder for the freeze pin icon shown at the trailing edge of
   /// each default column tile. Receives the column and its current effective
@@ -109,7 +111,8 @@ class TablexColumnManagerButton<TRow> extends StatelessWidget {
     BuildContext context,
     TablexColumnBase<TRow> column,
     TablexColumnFrozen frozen,
-  )? pinIconBuilder;
+  )?
+  pinIconBuilder;
 
   @override
   Widget build(BuildContext context) {
@@ -134,8 +137,12 @@ class TablexColumnManagerButton<TRow> extends StatelessWidget {
               final isVisible = !controller.isColumnHidden(col.fieldKey);
               void onToggle() => controller.toggleColumnHidden(col.fieldKey);
               if (columnTileBuilder != null) {
-                final custom =
-                    columnTileBuilder!(context, col, isVisible, onToggle);
+                final custom = columnTileBuilder!(
+                  context,
+                  col,
+                  isVisible,
+                  onToggle,
+                );
                 if (custom != null) return custom;
               }
               return _ColumnManagerTile<TRow>(
@@ -185,11 +192,14 @@ class _ColumnManagerTile<TRow> extends StatelessWidget {
     BuildContext context,
     TablexColumnBase<TRow> column,
     TablexColumnFrozen frozen,
-  )? pinIconBuilder;
+  )?
+  pinIconBuilder;
 
   void _cycleFrozen() {
-    final effective =
-        controller.getColumnFrozen(column.fieldKey, column.frozen);
+    final effective = controller.getColumnFrozen(
+      column.fieldKey,
+      column.frozen,
+    );
     final next = switch (effective) {
       TablexColumnFrozen.none => TablexColumnFrozen.start,
       TablexColumnFrozen.start => TablexColumnFrozen.end,
@@ -200,8 +210,10 @@ class _ColumnManagerTile<TRow> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final effective =
-        controller.getColumnFrozen(column.fieldKey, column.frozen);
+    final effective = controller.getColumnFrozen(
+      column.fieldKey,
+      column.frozen,
+    );
     final colorScheme = Theme.of(context).colorScheme;
 
     final pinColor = effective == TablexColumnFrozen.none
@@ -232,9 +244,7 @@ class _ColumnManagerTile<TRow> extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.all(4),
                 child: Icon(
-                  isVisible
-                      ? Icons.check_box
-                      : Icons.check_box_outline_blank,
+                  isVisible ? Icons.check_box : Icons.check_box_outline_blank,
                   size: 18,
                 ),
               ),
@@ -264,7 +274,8 @@ class _ColumnManagerTile<TRow> extends StatelessWidget {
                 borderRadius: BorderRadius.circular(4),
                 child: Padding(
                   padding: const EdgeInsets.all(4),
-                  child: pinIconBuilder?.call(context, column, effective) ??
+                  child:
+                      pinIconBuilder?.call(context, column, effective) ??
                       (effective == TablexColumnFrozen.end
                           ? Transform.rotate(
                               angle: pi,

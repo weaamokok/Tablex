@@ -1,6 +1,6 @@
 name: tablex
 description: "A production-grade Flutter data grid with zero dependency on any third-party grid engine."
-version: 0.7.12
+version: 0.8.0
 homepage: https://github.com/weaamokok/tablex
 repository: https://github.com/weaamokok/tablex
 issue_tracker: https://github.com/weaamokok/tablex/issues
@@ -14,19 +14,20 @@ screenshots:
     path: screenshots/web/web1.png
 
 environment:
-  sdk: ">=3.1.0 <4.0.0"
-  flutter: ">=3.13.0"
+  sdk: ">=3.13.0 <4.0.0"
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
     sdk: flutter
-  collection: ^1.18.0
+  collection: ^1.19.1
   intl: ^0.20.2
   slang: ^4.0.0
   slang_flutter: ^4.0.0
-  excel: ^4.0.6
-  file_picker: ^11.0.2
-  pdf: ^3.10.7
+  excel_plus: ^2.30.0
+  file_picker: ^13.6.3
+  material_ui: ^1.14.0
+  pdf: ^3.14.0
   web: ^1.0.0
 
 dev_dependencies:

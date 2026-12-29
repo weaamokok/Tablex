@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+
 import '../controller/controller.dart';
 import '../model/column.dart';
 import '../model/enums.dart';
@@ -131,7 +132,8 @@ class TablexConsumer<T> extends StatefulWidget {
     BuildContext context,
     List<TablexActiveFilter> filters,
     TablexController<T> controller,
-  )? filterBarBuilder;
+  )?
+  filterBarBuilder;
 
   /// Rows per page on the initial fetch. Defaults to 13.
   final int initialPageSize;
@@ -310,10 +312,11 @@ class _TablexConsumerState<T> extends State<TablexConsumer<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final resolvedTheme = (widget.theme ??
-            TablexTheme.maybeOf(context) ??
-            const TablexThemeData())
-        .resolve(context);
+    final resolvedTheme =
+        (widget.theme ??
+                TablexTheme.maybeOf(context) ??
+                const TablexThemeData())
+            .resolve(context);
     final rowBuilder = widget.rowBuilder ?? _defaultRowBuilder;
     final meta = _controller.state.meta;
     final selectedCount = _controller.selectedRows.length;
@@ -374,7 +377,10 @@ class _TablexConsumerState<T> extends State<TablexConsumer<T>> {
               if (meta != null && meta.filters.isNotEmpty)
                 widget.filterBarBuilder != null
                     ? widget.filterBarBuilder!(
-                        context, meta.filters, _controller)
+                        context,
+                        meta.filters,
+                        _controller,
+                      )
                     : TablexFilterBar<T>(
                         controller: _controller,
                         filters: meta.filters,
@@ -393,10 +399,11 @@ class _TablexConsumerState<T> extends State<TablexConsumer<T>> {
                         count: selectedCount,
                         onClear: _controller.clearSelection,
                         totalCount: _controller.rows.length,
-                        onSelectAll: widget.selectionMode ==
-                                TablexSelectionMode.multiple
-                            ? () => _controller
-                                .selectAll(_controller.getAllRowData())
+                        onSelectAll:
+                            widget.selectionMode == TablexSelectionMode.multiple
+                            ? () => _controller.selectAll(
+                                _controller.getAllRowData(),
+                              )
                             : null,
                         actions: widget.selectionActions
                             ?.map(
@@ -409,8 +416,9 @@ class _TablexConsumerState<T> extends State<TablexConsumer<T>> {
                             )
                             .toList(),
                         onExportSelectedCsv: () async {
-                          final csv = _controller
-                              .exportSelectedToCsv(widget.columns);
+                          final csv = _controller.exportSelectedToCsv(
+                            widget.columns,
+                          );
                           if (widget.onExportSelectedCsv != null) {
                             await widget.onExportSelectedCsv!(csv);
                           } else {
@@ -418,8 +426,9 @@ class _TablexConsumerState<T> extends State<TablexConsumer<T>> {
                           }
                         },
                         onExportSelectedExcel: () async {
-                          final bytes = _controller
-                              .exportSelectedToExcel(widget.columns);
+                          final bytes = _controller.exportSelectedToExcel(
+                            widget.columns,
+                          );
                           if (widget.onExportSelectedExcel != null) {
                             await widget.onExportSelectedExcel!(bytes);
                           } else {
@@ -427,8 +436,9 @@ class _TablexConsumerState<T> extends State<TablexConsumer<T>> {
                           }
                         },
                         onExportSelectedPdf: () async {
-                          final bytes = await _controller
-                              .exportSelectedToPdf(widget.columns);
+                          final bytes = await _controller.exportSelectedToPdf(
+                            widget.columns,
+                          );
                           if (widget.onExportSelectedPdf != null) {
                             await widget.onExportSelectedPdf!(bytes);
                           } else {

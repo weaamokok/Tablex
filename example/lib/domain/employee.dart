@@ -72,18 +72,17 @@ class Employee {
     DateTime? joinDate,
     EmployeeStatus? status,
     bool? isManager,
-  }) =>
-      Employee(
-        id: id,
-        name: name ?? this.name,
-        email: email ?? this.email,
-        department: department ?? this.department,
-        salary: salary ?? this.salary,
-        joinDate: joinDate ?? this.joinDate,
-        status: status ?? this.status,
-        isManager: isManager ?? this.isManager,
-        avatarInitial: avatarInitial,
-      );
+  }) => Employee(
+    id: id,
+    name: name ?? this.name,
+    email: email ?? this.email,
+    department: department ?? this.department,
+    salary: salary ?? this.salary,
+    joinDate: joinDate ?? this.joinDate,
+    status: status ?? this.status,
+    isManager: isManager ?? this.isManager,
+    avatarInitial: avatarInitial,
+  );
 }
 
 Employee makeEmployee(int id, Random rng) {
@@ -104,7 +103,5 @@ Employee makeEmployee(int id, Random rng) {
   );
 }
 
-List<Employee> get allEmployees => List.generate(
-      500,
-      (i) => makeEmployee(i + 1, Random(i * 31)),
-    );
+List<Employee> get allEmployees =>
+    List.generate(500, (i) => makeEmployee(i + 1, Random(i * 31)));

@@ -1,8 +1,9 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' as intl;
+
 import 'cell_context.dart';
 
 /// Describes a single icon-button action rendered inside an actions column.
@@ -78,19 +79,18 @@ class TablexRenderers {
     Color? color,
     TextStyle? style,
     TextAlign? align,
-  }) =>
-      (row, value, ctx) {
-        if (value == null) return const SizedBox.shrink();
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: _cellText(
-            value,
-            selectable: ctx.enableTextSelection,
-            textAlign: align ?? _toTextAlign(ctx),
-            style: style?.copyWith(color: color) ?? TextStyle(color: color),
-          ),
-        );
-      };
+  }) => (row, value, ctx) {
+    if (value == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      child: _cellText(
+        value,
+        selectable: ctx.enableTextSelection,
+        textAlign: align ?? _toTextAlign(ctx),
+        style: style?.copyWith(color: color) ?? TextStyle(color: color),
+      ),
+    );
+  };
 
   // ---------------------------------------------------------------------------
   // Currency
@@ -107,19 +107,18 @@ class TablexRenderers {
     Color? negativeColor,
     String symbol = '\$',
     int decimalDigits = 2,
-  }) =>
-      (row, value, ctx) {
-        if (value == null) return const SizedBox.shrink();
-        return _CurrencyCell<TRow>(
-          row: row,
-          value: value,
-          ctx: ctx,
-          positiveColor: positiveColor,
-          negativeColor: negativeColor,
-          symbol: symbol,
-          decimalDigits: decimalDigits,
-        );
-      };
+  }) => (row, value, ctx) {
+    if (value == null) return const SizedBox.shrink();
+    return _CurrencyCell<TRow>(
+      row: row,
+      value: value,
+      ctx: ctx,
+      positiveColor: positiveColor,
+      negativeColor: negativeColor,
+      symbol: symbol,
+      decimalDigits: decimalDigits,
+    );
+  };
 
   // ---------------------------------------------------------------------------
   // Date
@@ -160,17 +159,16 @@ class TablexRenderers {
   /// A `null` value renders as an empty cell.
   static Widget Function(TRow, DateTime?, TablexCellContext) dateTime<TRow>({
     String format = 'dd MMM yyyy HH:mm',
-  }) =>
-      (row, value, ctx) {
-        if (value == null) return const SizedBox.shrink();
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: _cellText(
-            intl.DateFormat(format).format(value),
-            selectable: ctx.enableTextSelection,
-          ),
-        );
-      };
+  }) => (row, value, ctx) {
+    if (value == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      child: _cellText(
+        intl.DateFormat(format).format(value),
+        selectable: ctx.enableTextSelection,
+      ),
+    );
+  };
 
   // ---------------------------------------------------------------------------
   // Boolean
@@ -183,14 +181,13 @@ class TablexRenderers {
     void Function(bool)? onChanged,
   }) =>
       (row, value, ctx) => Center(
-            child: Checkbox(
-              tristate: true,
-              value: value,
-              onChanged:
-                  onChanged == null ? null : (v) => onChanged(v ?? false),
-              visualDensity: VisualDensity.compact,
-            ),
-          );
+        child: Checkbox(
+          tristate: true,
+          value: value,
+          onChanged: onChanged == null ? null : (v) => onChanged(v ?? false),
+          visualDensity: VisualDensity.compact,
+        ),
+      );
 
   // ---------------------------------------------------------------------------
   // Status chip
@@ -219,32 +216,31 @@ class TablexRenderers {
     Map<K, String>? labels,
     BorderRadiusGeometry? radius,
     BoxBorder? border,
-  }) =>
-      (row, value, ctx) {
-        if (value == null) return const SizedBox.shrink();
-        final color = colors[value] ?? Colors.grey;
-        final label = labels?[value] ?? value.toString();
+  }) => (row, value, ctx) {
+    if (value == null) return const SizedBox.shrink();
+    final color = colors[value] ?? Colors.grey;
+    final label = labels?[value] ?? value.toString();
 
-        return Center(
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-            decoration: BoxDecoration(
-              color: color.withAlpha(30),
-              border: border,
-              borderRadius: radius ?? BorderRadius.circular(20),
-            ),
-            child: Text(
-              label,
-              style: TextStyle(
-                color: color,
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
-              ),
-              overflow: TextOverflow.ellipsis,
-            ),
+    return Center(
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+        decoration: BoxDecoration(
+          color: color.withAlpha(30),
+          border: border,
+          borderRadius: radius ?? BorderRadius.circular(20),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            color: color,
+            fontSize: 12,
+            fontWeight: FontWeight.w500,
           ),
-        );
-      };
+          overflow: TextOverflow.ellipsis,
+        ),
+      ),
+    );
+  };
 
   // ---------------------------------------------------------------------------
   // Actions
@@ -258,23 +254,23 @@ class TablexRenderers {
     required List<TablexAction<TRow>> actions,
   }) =>
       (row, _, ctx) => Row(
-            mainAxisSize: MainAxisSize.min,
-            children: actions
-                .where((a) => a.isVisible == null || a.isVisible!(row))
-                .map(
-                  (a) => IconButton(
-                    icon: Icon(a.icon, size: 18),
-                    tooltip: a.tooltip,
-                    onPressed: (a.isEnabled == null || a.isEnabled!(row))
-                        ? () => a.onPressed(row)
-                        : null,
-                    visualDensity: VisualDensity.compact,
-                    padding: const EdgeInsets.symmetric(horizontal: 4),
-                    constraints: const BoxConstraints(),
-                  ),
-                )
-                .toList(),
-          );
+        mainAxisSize: MainAxisSize.min,
+        children: actions
+            .where((a) => a.isVisible == null || a.isVisible!(row))
+            .map(
+              (a) => IconButton(
+                icon: Icon(a.icon, size: 18),
+                tooltip: a.tooltip,
+                onPressed: (a.isEnabled == null || a.isEnabled!(row))
+                    ? () => a.onPressed(row)
+                    : null,
+                visualDensity: VisualDensity.compact,
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                constraints: const BoxConstraints(),
+              ),
+            )
+            .toList(),
+      );
 
   // ---------------------------------------------------------------------------
   // Copyable text
@@ -287,22 +283,21 @@ class TablexRenderers {
   static Widget Function(TRow, String?, TablexCellContext) copyableText<TRow>({
     Color? color,
     TextStyle? style,
-  }) =>
-      (row, value, ctx) {
-        if (value == null) return const SizedBox.shrink();
-        return GestureDetector(
-          onLongPress: () => Clipboard.setData(ClipboardData(text: value)),
-          onSecondaryTap: () => Clipboard.setData(ClipboardData(text: value)),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: SelectableText(
-              value,
-              style: style?.copyWith(color: color) ?? TextStyle(color: color),
-              maxLines: 1,
-            ),
-          ),
-        );
-      };
+  }) => (row, value, ctx) {
+    if (value == null) return const SizedBox.shrink();
+    return GestureDetector(
+      onLongPress: () => Clipboard.setData(ClipboardData(text: value)),
+      onSecondaryTap: () => Clipboard.setData(ClipboardData(text: value)),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: SelectableText(
+          value,
+          style: style?.copyWith(color: color) ?? TextStyle(color: color),
+          maxLines: 1,
+        ),
+      ),
+    );
+  };
 
   // ---------------------------------------------------------------------------
   // Two-line
@@ -318,24 +313,26 @@ class TablexRenderers {
     TextStyle? secondLineStyle,
   }) =>
       (row, value, ctx) => Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _cellText(value ?? '',
-                    selectable: ctx.enableTextSelection,
-                    style:
-                        TextStyle(fontWeight: FontWeight.w500, fontSize: 12)),
-                _cellText(
-                  secondLine(row),
-                  selectable: ctx.enableTextSelection,
-                  style: secondLineStyle ??
-                      const TextStyle(fontSize: 12, color: Colors.grey),
-                ),
-              ],
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _cellText(
+              value ?? '',
+              selectable: ctx.enableTextSelection,
+              style: TextStyle(fontWeight: FontWeight.w500, fontSize: 12),
             ),
-          );
+            _cellText(
+              secondLine(row),
+              selectable: ctx.enableTextSelection,
+              style:
+                  secondLineStyle ??
+                  const TextStyle(fontSize: 12, color: Colors.grey),
+            ),
+          ],
+        ),
+      );
 
   // ---------------------------------------------------------------------------
   // Avatar + two-line
@@ -350,45 +347,45 @@ class TablexRenderers {
   static Widget Function(TRow, String?, TablexCellContext) avatarTwoLine<TRow>({
     required String Function(TRow) secondLine,
     required ImageProvider? Function(TRow) avatar,
-  }) =>
-      (row, value, ctx) {
-        final img = avatar(row);
-        final initial =
-            (value != null && value.isNotEmpty) ? value[0].toUpperCase() : '?';
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          child: Row(
-            children: [
-              CircleAvatar(
-                radius: 16,
-                backgroundImage: img,
-                child: img == null
-                    ? Text(initial, style: const TextStyle(fontSize: 14))
-                    : null,
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _cellText(
-                      value ?? '',
-                      selectable: ctx.enableTextSelection,
-                      style: const TextStyle(fontWeight: FontWeight.w600),
-                    ),
-                    _cellText(
-                      secondLine(row),
-                      selectable: ctx.enableTextSelection,
-                      style: const TextStyle(fontSize: 12, color: Colors.grey),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+  }) => (row, value, ctx) {
+    final img = avatar(row);
+    final initial = (value != null && value.isNotEmpty)
+        ? value[0].toUpperCase()
+        : '?';
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      child: Row(
+        children: [
+          CircleAvatar(
+            radius: 16,
+            backgroundImage: img,
+            child: img == null
+                ? Text(initial, style: const TextStyle(fontSize: 14))
+                : null,
           ),
-        );
-      };
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _cellText(
+                  value ?? '',
+                  selectable: ctx.enableTextSelection,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+                _cellText(
+                  secondLine(row),
+                  selectable: ctx.enableTextSelection,
+                  style: const TextStyle(fontSize: 12, color: Colors.grey),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  };
 
   // ---------------------------------------------------------------------------
   // Link
@@ -401,12 +398,10 @@ class TablexRenderers {
   static Widget Function(TRow, String?, TablexCellContext) link<TRow>({
     required void Function(TRow) onTap,
     Color? color,
-  }) =>
-      (row, value, ctx) {
-        if (value == null) return const SizedBox.shrink();
-        return _LinkCell<TRow>(
-            row: row, value: value, onTap: onTap, color: color);
-      };
+  }) => (row, value, ctx) {
+    if (value == null) return const SizedBox.shrink();
+    return _LinkCell<TRow>(row: row, value: value, onTap: onTap, color: color);
+  };
 
   // ---------------------------------------------------------------------------
   // Identifier — monospace, full value, tap to copy
@@ -433,11 +428,10 @@ class TablexRenderers {
   static Widget Function(TRow, String?, TablexCellContext) identifier<TRow>({
     Color? color,
     TextStyle? style,
-  }) =>
-      (row, value, ctx) {
-        if (value == null) return const SizedBox.shrink();
-        return _IdentifierCell<TRow>(value: value, color: color, style: style);
-      };
+  }) => (row, value, ctx) {
+    if (value == null) return const SizedBox.shrink();
+    return _IdentifierCell<TRow>(value: value, color: color, style: style);
+  };
 
   // ---------------------------------------------------------------------------
   // Helpers
@@ -465,7 +459,8 @@ Widget _cellText(
       value,
       maxLines: maxLines,
       textAlign: textAlign,
-      style: style?.copyWith(overflow: TextOverflow.ellipsis) ??
+      style:
+          style?.copyWith(overflow: TextOverflow.ellipsis) ??
           const TextStyle(overflow: TextOverflow.ellipsis),
     );
   }
@@ -507,9 +502,10 @@ class _CurrencyCell<TRow> extends StatelessWidget {
     final pos = positiveColor ?? colorScheme.tertiary;
     final neg = negativeColor ?? colorScheme.error;
     final color = value >= 0 ? pos : neg;
-    final formatted =
-        intl.NumberFormat.currency(symbol: symbol, decimalDigits: decimalDigits)
-            .format(value);
+    final formatted = intl.NumberFormat.currency(
+      symbol: symbol,
+      decimalDigits: decimalDigits,
+    ).format(value);
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -564,8 +560,12 @@ class _LinkCell<TRow> extends StatelessWidget {
 }
 
 class _IdentifierCell<TRow> extends StatefulWidget {
-  const _IdentifierCell(
-      {required this.value, this.color, this.icon, this.style});
+  const _IdentifierCell({
+    required this.value,
+    this.color,
+    this.icon,
+    this.style,
+  });
 
   final String value;
   final Color? color;
@@ -619,7 +619,8 @@ class _IdentifierCellState<TRow> extends State<_IdentifierCell<TRow>> {
                   child: Text(
                     widget.value,
                     overflow: TextOverflow.ellipsis,
-                    style: widget.style ??
+                    style:
+                        widget.style ??
                         ts.labelMedium?.copyWith(color: textColor),
                   ),
                 ),

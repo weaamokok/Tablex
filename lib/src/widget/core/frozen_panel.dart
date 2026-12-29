@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../controller/controller.dart';
 import '../../model/column.dart';
 import '../../model/enums.dart';
@@ -122,9 +123,9 @@ class TablexFrozenPanel<TRow> extends StatelessWidget {
                         mainVerticalController.jumpTo(
                           (mainVerticalController.offset + event.scrollDelta.dy)
                               .clamp(
-                            0.0,
-                            mainVerticalController.position.maxScrollExtent,
-                          ),
+                                0.0,
+                                mainVerticalController.position.maxScrollExtent,
+                              ),
                         );
                       }
                     },
@@ -135,9 +136,9 @@ class TablexFrozenPanel<TRow> extends StatelessWidget {
                         mainVerticalController.jumpTo(
                           (mainVerticalController.offset - details.delta.dy)
                               .clamp(
-                            0.0,
-                            mainVerticalController.position.maxScrollExtent,
-                          ),
+                                0.0,
+                                mainVerticalController.position.maxScrollExtent,
+                              ),
                         );
                       },
                       child: ListView.builder(
@@ -161,8 +162,9 @@ class TablexFrozenPanel<TRow> extends StatelessWidget {
                               selectionMode: selectionMode,
                               onToggleSelection: () {
                                 controller.toggleRowSelection(row.data);
-                                onSelectionChanged
-                                    ?.call(controller.selectedRows);
+                                onSelectionChanged?.call(
+                                  controller.selectedRows,
+                                );
                               },
                               onRowTap: onRowTap,
                               onRowDoubleTap: onRowDoubleTap,
@@ -338,8 +340,10 @@ class _FrozenHeaderCellState<TRow> extends State<_FrozenHeaderCell<TRow>> {
                 },
                 child: MouseRegion(
                   cursor: SystemMouseCursors.resizeColumn,
-                  child:
-                      SizedBox(width: 6, height: widget.density.headerHeight),
+                  child: SizedBox(
+                    width: 6,
+                    height: widget.density.headerHeight,
+                  ),
                 ),
               ),
             ),

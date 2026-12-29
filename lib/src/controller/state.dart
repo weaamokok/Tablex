@@ -94,10 +94,12 @@ class TablexState<T> {
       frozenColumnFields: frozenColumnFields ?? this.frozenColumnFields,
       meta: clearMeta ? null : (meta ?? this.meta),
       error: clearError ? null : (error ?? this.error),
-      editingRowIndex:
-          clearEditingRow ? null : (editingRowIndex ?? this.editingRowIndex),
-      editingField:
-          clearEditingField ? null : (editingField ?? this.editingField),
+      editingRowIndex: clearEditingRow
+          ? null
+          : (editingRowIndex ?? this.editingRowIndex),
+      editingField: clearEditingField
+          ? null
+          : (editingField ?? this.editingField),
     );
   }
 }

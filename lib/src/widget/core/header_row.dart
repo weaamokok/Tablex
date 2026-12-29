@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../model/column.dart';
 import '../../model/enums.dart';
 import '../../model/query.dart';
@@ -82,7 +83,9 @@ class TablexHeaderRow<TRow> extends StatelessWidget {
     return Container(
       height: density.headerHeight,
       decoration: BoxDecoration(
-          color: theme.headerBackgroundColor, borderRadius: theme.borderRadius),
+        color: theme.headerBackgroundColor,
+        borderRadius: theme.borderRadius,
+      ),
       child: Stack(
         children: [
           Row(
@@ -118,11 +121,7 @@ class TablexHeaderRow<TRow> extends StatelessWidget {
             left: 0,
             right: 0,
             bottom: 0,
-            child: Divider(
-              height: 1,
-              thickness: 1,
-              color: theme.borderColor,
-            ),
+            child: Divider(height: 1, thickness: 1, color: theme.borderColor),
           ),
         ],
       ),
@@ -156,8 +155,8 @@ class _CheckboxHeaderCell extends StatelessWidget {
     final bool? checkboxValue = selectedCount == 0
         ? false
         : selectedCount == totalCount
-            ? true
-            : null; // null → indeterminate
+        ? true
+        : null; // null → indeterminate
 
     final cb = theme.checkboxTheme ?? const TablexCheckboxTheme();
     final cs = Theme.of(context).colorScheme;
@@ -257,10 +256,7 @@ class _HeaderCellState<TRow> extends State<_HeaderCell<TRow>> {
               height: widget.density.headerHeight,
               theme: widget.theme,
             ),
-            childWhenDragging: Opacity(
-              opacity: 0.35,
-              child: headerContent,
-            ),
+            childWhenDragging: Opacity(opacity: 0.35, child: headerContent),
             child: headerContent,
           )
         : headerContent;
@@ -320,16 +316,20 @@ class _HeaderCellState<TRow> extends State<_HeaderCell<TRow>> {
                 onHorizontalDragUpdate: (d) {
                   final delta = d.globalPosition.dx - _resizeDragStartX;
                   final sign = direction == TextDirection.rtl ? -1.0 : 1.0;
-                  final newWidth = (_resizeStartWidth + delta * sign)
-                      .clamp(col.minWidth, double.infinity);
+                  final newWidth = (_resizeStartWidth + delta * sign).clamp(
+                    col.minWidth,
+                    double.infinity,
+                  );
                   widget.onResizeUpdate!(col.fieldKey, newWidth);
                 },
                 onHorizontalDragEnd: (_) =>
                     widget.onResizeEnd?.call(col.fieldKey, widget.width),
                 child: MouseRegion(
                   cursor: SystemMouseCursors.resizeColumn,
-                  child:
-                      SizedBox(width: 6, height: widget.density.headerHeight),
+                  child: SizedBox(
+                    width: 6,
+                    height: widget.density.headerHeight,
+                  ),
                 ),
               ),
             ),
@@ -338,11 +338,7 @@ class _HeaderCellState<TRow> extends State<_HeaderCell<TRow>> {
     );
   }
 
-  Widget _buildContent(
-    TablexColumnBase<TRow> col,
-    bool isSorted,
-    bool isAsc,
-  ) {
+  Widget _buildContent(TablexColumnBase<TRow> col, bool isSorted, bool isAsc) {
     return GestureDetector(
       onTap: col.enableSorting
           ? () {
@@ -428,8 +424,9 @@ class _ReorderFeedback extends StatelessWidget {
           alignment: Alignment.centerLeft,
           child: Text(
             title,
-            style:
-                theme.headerTextStyle?.copyWith(color: cs.onPrimaryContainer),
+            style: theme.headerTextStyle?.copyWith(
+              color: cs.onPrimaryContainer,
+            ),
             overflow: TextOverflow.ellipsis,
           ),
         ),

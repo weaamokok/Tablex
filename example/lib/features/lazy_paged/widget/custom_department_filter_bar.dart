@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tablex/tablex.dart';
 import 'package:tablex_example/domain/employee.dart';
 
@@ -66,9 +66,7 @@ class _FilterRow extends StatelessWidget {
       children: [
         Text(
           '${filter.label}:',
-          style: Theme.of(context)
-              .textTheme
-              .labelMedium
+          style: Theme.of(context).textTheme.labelMedium
               ?.copyWith(fontWeight: FontWeight.w600),
         ),
         const SizedBox(width: 8),
@@ -91,8 +89,9 @@ class _FilterRow extends StatelessWidget {
                       color: selected
                           ? colorScheme.onPrimaryContainer
                           : colorScheme.onSurface,
-                      fontWeight:
-                          selected ? FontWeight.w600 : FontWeight.normal,
+                      fontWeight: selected
+                          ? FontWeight.w600
+                          : FontWeight.normal,
                     ),
                     padding: const EdgeInsets.symmetric(horizontal: 6),
                   ),

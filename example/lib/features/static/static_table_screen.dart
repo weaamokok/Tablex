@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:tablex/tablex.dart';
 import 'package:tablex_example/shared/employee_column.dart';
@@ -32,10 +32,7 @@ class _StaticGridScreenState extends State<StaticGridScreen> {
   Future<void> _loadPdfFont() async {
     final font = await rootBundle.load('assets/fonts/Cairo-Regular.ttf');
     final bold = await rootBundle.load('assets/fonts/Cairo-Bold.ttf');
-    _controller.pdfConfig = TablexPdfConfig(
-      fontData: font,
-      fontBoldData: bold,
-    );
+    _controller.pdfConfig = TablexPdfConfig(fontData: font, fontBoldData: bold);
   }
 
   void _showSnack(String msg) {
@@ -55,19 +52,19 @@ class _StaticGridScreenState extends State<StaticGridScreen> {
       },
     );
     TablexRow<Employee> _employeeRowBuilder(Employee e) => TablexRow(
-          data: e,
-          key: e.id.toString(),
-          cells: {
-            'id': e.id,
-            'name': e.name,
-            'department': e.department,
-            'salary': e.salary,
-            'joinDate': e.joinDate,
-            'status': e.status,
-            'isManager': e.isManager,
-            'actions': null,
-          },
-        );
+      data: e,
+      key: e.id.toString(),
+      cells: {
+        'id': e.id,
+        'name': e.name,
+        'department': e.department,
+        'salary': e.salary,
+        'joinDate': e.joinDate,
+        'status': e.status,
+        'isManager': e.isManager,
+        'actions': null,
+      },
+    );
 
     return Padding(
       padding: const EdgeInsets.all(16),
@@ -76,9 +73,8 @@ class _StaticGridScreenState extends State<StaticGridScreen> {
         children: [
           Text(
             'Static Grid',
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+            style: Theme.of(context).textTheme.titleLarge
+                ?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 4),
           Text(
@@ -98,28 +94,35 @@ class _StaticGridScreenState extends State<StaticGridScreen> {
                   label: '',
                   icon: Icons.import_export_outlined,
                   onPressed: (selected) {
-                    _showSnack('Exporting ${selected.length} rows: '
-                        '${selected.map((e) => e.name).join(', ')}');
+                    _showSnack(
+                      'Exporting ${selected.length} rows: '
+                      '${selected.map((e) => e.name).join(', ')}',
+                    );
                   },
-                )
+                ),
               ],
               theme: TablexThemeData(
-                  borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(12),
-                      topRight: Radius.circular(12)),
-                  checkboxTheme: TablexCheckboxTheme(
-                      checkColor: Colors.white,
-                      activeColor: Colors.blue,
-                      size: 16,
-                      doubleBorder: true)),
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(12),
+                  topRight: Radius.circular(12),
+                ),
+                checkboxTheme: TablexCheckboxTheme(
+                  checkColor: Colors.white,
+                  activeColor: Colors.blue,
+                  size: 16,
+                  doubleBorder: true,
+                ),
+              ),
               rowBuilder: _employeeRowBuilder,
               density: TablexDensity.comfortable,
               selectionMode: TablexSelectionMode.multiple,
               noDataWidget: Center(
-                  child: Icon(
-                Icons.email, size: 100,
-                //style: TextStyle(color: Colors.black),
-              )),
+                child: Icon(
+                  Icons.email,
+                  size: 100,
+                  //style: TextStyle(color: Colors.black),
+                ),
+              ),
               onRowTap: (e) => _showSnack('Tapped: ${e.name}'),
               onRowDoubleTap: (e) => _showSnack('Double-tap: ${e.name}'),
             ),

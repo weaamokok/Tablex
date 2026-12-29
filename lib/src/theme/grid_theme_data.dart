@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ============================================================================
 // Checkbox theme
@@ -299,12 +299,14 @@ class TablexThemeData {
       rowHoverColor: rowHoverColor ?? colorScheme.surfaceContainerLowest,
       rowSelectedColor: rowSelectedColor ?? colorScheme.surfaceContainerHigh,
       borderColor: borderColor ?? colorScheme.surfaceContainerHigh,
-      headerTextStyle: headerTextStyle ??
+      headerTextStyle:
+          headerTextStyle ??
           textTheme.labelMedium?.copyWith(
             fontWeight: FontWeight.w600,
             color: colorScheme.onSurfaceVariant,
           ),
-      cellTextStyle: cellTextStyle ??
+      cellTextStyle:
+          cellTextStyle ??
           textTheme.bodySmall?.copyWith(color: colorScheme.onSurface),
       iconSize: iconSize,
       cellPadding: cellPadding,
@@ -312,8 +314,9 @@ class TablexThemeData {
       showVerticalCellBorders: showVerticalCellBorders,
       showVerticalHeaderBorders: showVerticalHeaderBorders,
       loadingIndicatorColor: loadingIndicatorColor ?? colorScheme.primary,
-      checkboxTheme:
-          (checkboxTheme ?? const TablexCheckboxTheme()).resolve(context),
+      checkboxTheme: (checkboxTheme ?? const TablexCheckboxTheme()).resolve(
+        context,
+      ),
       paginationBackgroundColor: paginationBackgroundColor,
       borderRadius: borderRadius,
       editInputDecoration: editInputDecoration,

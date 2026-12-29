@@ -66,8 +66,10 @@ Double-tap any cell to edit it. Tab / Shift+Tab moves between editable columns; 
 
 ```yaml
 dependencies:
-  tablex: ^0.7.7
+  tablex: ^0.8.0
 ```
+
+Requires Flutter 3.47 or later. Tablex takes its theme from [`material_ui`](https://pub.dev/packages/material_ui), so build your app with `package:material_ui/material_ui.dart` rather than the deprecated `package:flutter/material.dart`.
 
 ---
 

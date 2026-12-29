@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tablex/tablex.dart';
 
@@ -20,10 +20,10 @@ const _e3 = _Employee(3, 'Carol', 'Marketing');
 final _items = [_e1, _e2, _e3];
 
 TablexRow<_Employee> _row(_Employee e) => TablexRow<_Employee>(
-      data: e,
-      key: '${e.id}',
-      cells: {'id': e.id, 'name': e.name, 'dept': e.department},
-    );
+  data: e,
+  key: '${e.id}',
+  cells: {'id': e.id, 'name': e.name, 'dept': e.department},
+);
 
 // Columns: id (frozen-start), name (scrollable), dept (frozen-end)
 final _colId = TablexColumn<_Employee, int>(
@@ -72,17 +72,11 @@ final _colsNoFreeze = <TablexColumnBase<_Employee>>[
 final _colsWithFreeze = [_colId, _colName, _colDept];
 
 Widget _harness(Widget child) => MaterialApp(
-      home: Scaffold(
-        body: SizedBox(width: 800, height: 600, child: child),
-      ),
-    );
+  home: Scaffold(body: SizedBox(width: 800, height: 600, child: child)),
+);
 
 Widget _staticTable(List<TablexColumnBase<_Employee>> cols) =>
-    Tablex<_Employee>.static(
-      columns: cols,
-      rows: _items,
-      rowBuilder: _row,
-    );
+    Tablex<_Employee>.static(columns: cols, rows: _items, rowBuilder: _row);
 
 // ---------------------------------------------------------------------------
 // Tests
@@ -114,8 +108,9 @@ void main() {
       expect(find.text('Name'), findsOneWidget);
     });
 
-    testWidgets('all three header titles appear with frozen columns',
-        (tester) async {
+    testWidgets('all three header titles appear with frozen columns', (
+      tester,
+    ) async {
       await tester.pumpWidget(_harness(_staticTable(_colsWithFreeze)));
       await tester.pumpAndSettle();
 
@@ -156,8 +151,9 @@ void main() {
   });
 
   group('frozen columns — no frozen columns keeps original behavior', () {
-    testWidgets('all headers and cells render without frozen columns',
-        (tester) async {
+    testWidgets('all headers and cells render without frozen columns', (
+      tester,
+    ) async {
       await tester.pumpWidget(_harness(_staticTable(_colsNoFreeze)));
       await tester.pumpAndSettle();
 
@@ -191,8 +187,9 @@ void main() {
   });
 
   group('frozen columns — sort from frozen header', () {
-    testWidgets('tapping frozen-start column header triggers sort',
-        (tester) async {
+    testWidgets('tapping frozen-start column header triggers sort', (
+      tester,
+    ) async {
       final ctrl = TablexController<_Employee>();
       addTearDown(ctrl.dispose);
 
@@ -222,8 +219,9 @@ void main() {
   });
 
   group('frozen columns — hidden frozen column collapses panel', () {
-    testWidgets('panel returns empty when all its columns are hidden',
-        (tester) async {
+    testWidgets('panel returns empty when all its columns are hidden', (
+      tester,
+    ) async {
       // Start with just the frozen-start column but mark it hidden
       final hiddenFrozen = TablexColumn<_Employee, int>(
         fieldKey: 'id',

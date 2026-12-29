@@ -128,8 +128,9 @@ class _SelectionSummaryHeaderState<T>
     return Container(
       height: widget.density?.headerHeight,
       decoration: BoxDecoration(
-          color: widget.theme?.selectionSummaryBarColor,
-          borderRadius: widget.theme?.borderRadius),
+        color: widget.theme?.selectionSummaryBarColor,
+        borderRadius: widget.theme?.borderRadius,
+      ),
       padding: const EdgeInsets.symmetric(horizontal: 12),
       child: Row(
         children: [
@@ -139,7 +140,8 @@ class _SelectionSummaryHeaderState<T>
               height: cb.size,
               child: Checkbox(
                 tristate: true,
-                value: (widget.selectedCount ?? 0) > 0 &&
+                value:
+                    (widget.selectedCount ?? 0) > 0 &&
                         widget.selectedCount == widget.controller.rows.length
                     ? true
                     : null,
@@ -147,8 +149,9 @@ class _SelectionSummaryHeaderState<T>
                   if (widget.selectedCount == widget.controller.rows.length) {
                     widget.controller.clearSelection();
                   } else {
-                    widget.controller
-                        .selectAll(widget.controller.getAllRowData());
+                    widget.controller.selectAll(
+                      widget.controller.getAllRowData(),
+                    );
                   }
                 },
                 activeColor: cb.activeColor ?? cs.primary,

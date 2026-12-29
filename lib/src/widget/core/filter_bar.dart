@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../controller/controller.dart';
 import '../../model/response.dart';
 import '../../../i18n/strings.g.dart';
@@ -28,10 +29,7 @@ class TablexFilterBar<T> extends StatelessWidget {
               child: Row(
                 children: filters
                     .map(
-                      (f) => _FilterPill<T>(
-                        filter: f,
-                        controller: controller,
-                      ),
+                      (f) => _FilterPill<T>(filter: f, controller: controller),
                     )
                     .toList(),
               ),
@@ -60,8 +58,10 @@ class _FilterPill<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final rawParam = controller.state.query.params[filter.key] as String? ?? '';
-    final selectedValues =
-        rawParam.split(',').where((s) => s.isNotEmpty).toList();
+    final selectedValues = rawParam
+        .split(',')
+        .where((s) => s.isNotEmpty)
+        .toList();
 
     return Padding(
       padding: const EdgeInsets.only(right: 6),
@@ -145,7 +145,7 @@ class _FilterDialogState extends State<_FilterDialog> {
                           onChanged: (s) => setState(() {
                             _selected
                               ..clear()
-                              ..addAll([if (s != null) s]);
+                              ..addAll([?s]);
                           }),
                         ),
                         onTap: () => setState(() {

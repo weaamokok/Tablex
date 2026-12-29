@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:tablex/tablex.dart';
 import 'package:tablex_example/features/import_export/widget/department_drop_down.dart';
@@ -54,10 +54,10 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
       onEdit: (e, newDept) => _applyEdit(e, e.copyWith(department: newDept)),
       editRenderer: (context, employee, current, onSubmit, onCancel) =>
           DepartmentDropdown(
-        current: current,
-        onSubmit: onSubmit,
-        onCancel: onCancel,
-      ),
+            current: current,
+            onSubmit: onSubmit,
+            onCancel: onCancel,
+          ),
     ),
     TablexColumn<Employee, num>(
       fieldKey: 'salary',
@@ -120,10 +120,7 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
   Future<void> _loadPdfFont() async {
     final font = await rootBundle.load('assets/fonts/Cairo-Regular.ttf');
     final bold = await rootBundle.load('assets/fonts/Cairo-Bold.ttf');
-    _controller.pdfConfig = TablexPdfConfig(
-      fontData: font,
-      fontBoldData: bold,
-    );
+    _controller.pdfConfig = TablexPdfConfig(fontData: font, fontBoldData: bold);
   }
 
   @override
@@ -156,8 +153,9 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
         children: [
           Text(
             'Import / Export',
-            style: theme.textTheme.titleLarge
-                ?.copyWith(fontWeight: FontWeight.bold),
+            style: theme.textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
           ),
           const SizedBox(height: 4),
           Text(

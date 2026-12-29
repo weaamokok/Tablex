@@ -67,10 +67,11 @@ class _TablexState<T> extends State<Tablex<T>> with _TablexStateMixin<T> {
 
   @override
   Widget build(BuildContext context) {
-    final resolvedTheme = (widget._themeOverride ??
-            TablexTheme.maybeOf(context) ??
-            const TablexThemeData())
-        .resolve(context);
+    final resolvedTheme =
+        (widget._themeOverride ??
+                TablexTheme.maybeOf(context) ??
+                const TablexThemeData())
+            .resolve(context);
 
     final state = _controller.state;
     final columnWidths = state.columnWidths;
@@ -82,9 +83,11 @@ class _TablexState<T> extends State<Tablex<T>> with _TablexStateMixin<T> {
     final Set<String> hiddenFields = {
       ...state.hiddenColumnFields,
       ...ordered
-          .where((col) =>
-              (widget._hideEmptyColumns || col.hideIfEmpty) &&
-              !_seenNonEmptyFields.contains(col.fieldKey))
+          .where(
+            (col) =>
+                (widget._hideEmptyColumns || col.hideIfEmpty) &&
+                !_seenNonEmptyFields.contains(col.fieldKey),
+          )
           .map((col) => col.fieldKey),
     };
 
@@ -99,24 +102,32 @@ class _TablexState<T> extends State<Tablex<T>> with _TablexStateMixin<T> {
     // The controller's runtime frozen overrides take precedence over the static
     // column definition so users can freeze/unfreeze via the column manager.
     final frozenStartCols = ordered
-        .where((c) =>
-            _controller.getColumnFrozen(c.fieldKey, c.frozen) ==
-            TablexColumnFrozen.start)
+        .where(
+          (c) =>
+              _controller.getColumnFrozen(c.fieldKey, c.frozen) ==
+              TablexColumnFrozen.start,
+        )
         .toList();
     final frozenEndCols = ordered
-        .where((c) =>
-            _controller.getColumnFrozen(c.fieldKey, c.frozen) ==
-            TablexColumnFrozen.end)
+        .where(
+          (c) =>
+              _controller.getColumnFrozen(c.fieldKey, c.frozen) ==
+              TablexColumnFrozen.end,
+        )
         .toList();
     final scrollableCols = ordered
-        .where((c) =>
-            _controller.getColumnFrozen(c.fieldKey, c.frozen) ==
-            TablexColumnFrozen.none)
+        .where(
+          (c) =>
+              _controller.getColumnFrozen(c.fieldKey, c.frozen) ==
+              TablexColumnFrozen.none,
+        )
         .toList();
-    final hasFrozenStart = frozenStartCols
-        .any((c) => !c.hide && !hiddenFields.contains(c.fieldKey));
-    final hasFrozenEnd =
-        frozenEndCols.any((c) => !c.hide && !hiddenFields.contains(c.fieldKey));
+    final hasFrozenStart = frozenStartCols.any(
+      (c) => !c.hide && !hiddenFields.contains(c.fieldKey),
+    );
+    final hasFrozenEnd = frozenEndCols.any(
+      (c) => !c.hide && !hiddenFields.contains(c.fieldKey),
+    );
     final hasFrozen = hasFrozenStart || hasFrozenEnd;
 
     // Columns handed to the scrollable body/header (excludes frozen cols).
@@ -191,59 +202,58 @@ class _TablexState<T> extends State<Tablex<T>> with _TablexStateMixin<T> {
           );
 
     Widget buildScrollableHeader() => LayoutBuilder(
-          builder: (context, constraints) => SingleChildScrollView(
-            controller: _headerHorizontalScroll,
-            scrollDirection: Axis.horizontal,
-            physics: const NeverScrollableScrollPhysics(),
-            child: TablexHeaderRow<T>(
-              columns: bodyCols,
-              columnWidths: columnWidths,
-              viewportWidth: constraints.maxWidth,
-              hiddenFields: hiddenFields,
-              sort: state.query.sort,
-              density: widget._density,
-              theme: resolvedTheme,
-              onSort: _onSort,
-              onResizeUpdate: widget._enableColumnResize
-                  ? _controller.setColumnWidth
-                  : null,
-              onResizeEnd: widget._enableColumnResize ? (_, __) {} : null,
-              onReorder: _onReorder,
-              selectionMode: widget._selectionMode,
-              selectedCount: _controller.selectedRows.length,
-              totalCount: _controller.rowCount,
-              onSelectAll: () =>
-                  _controller.selectAll(_controller.getAllRowData()),
-              onDeselectAll: _controller.clearSelection,
-            ),
-          ),
-        );
+      builder: (context, constraints) => SingleChildScrollView(
+        controller: _headerHorizontalScroll,
+        scrollDirection: Axis.horizontal,
+        physics: const NeverScrollableScrollPhysics(),
+        child: TablexHeaderRow<T>(
+          columns: bodyCols,
+          columnWidths: columnWidths,
+          viewportWidth: constraints.maxWidth,
+          hiddenFields: hiddenFields,
+          sort: state.query.sort,
+          density: widget._density,
+          theme: resolvedTheme,
+          onSort: _onSort,
+          onResizeUpdate: widget._enableColumnResize
+              ? _controller.setColumnWidth
+              : null,
+          onResizeEnd: widget._enableColumnResize ? (_, _) {} : null,
+          onReorder: _onReorder,
+          selectionMode: widget._selectionMode,
+          selectedCount: _controller.selectedRows.length,
+          totalCount: _controller.rowCount,
+          onSelectAll: () => _controller.selectAll(_controller.getAllRowData()),
+          onDeselectAll: _controller.clearSelection,
+        ),
+      ),
+    );
 
     TablexFrozenPanel<T> buildFrozenPanel(
       List<TablexColumnBase<T>> cols,
       ScrollController scroll, {
       required bool shadowOnTrailingEdge,
-    }) =>
-        TablexFrozenPanel<T>(
-          columns: cols,
-          controller: _controller,
-          columnWidths: columnWidths,
-          hiddenFields: hiddenFields,
-          sort: state.query.sort,
-          density: widget._density,
-          theme: resolvedTheme,
-          verticalController: scroll,
-          mainVerticalController: _verticalScroll,
-          shadowOnTrailingEdge: shadowOnTrailingEdge,
-          showHeader: widget._showHeader && !showSelectionBar,
-          onSort: _onSort,
-          onResizeUpdate:
-              widget._enableColumnResize ? _controller.setColumnWidth : null,
-          selectionMode: widget._selectionMode,
-          onRowTap: widget._onRowTap,
-          onRowDoubleTap: widget._onRowDoubleTap,
-          onSelectionChanged: widget._onSelectionChanged,
-        );
+    }) => TablexFrozenPanel<T>(
+      columns: cols,
+      controller: _controller,
+      columnWidths: columnWidths,
+      hiddenFields: hiddenFields,
+      sort: state.query.sort,
+      density: widget._density,
+      theme: resolvedTheme,
+      verticalController: scroll,
+      mainVerticalController: _verticalScroll,
+      shadowOnTrailingEdge: shadowOnTrailingEdge,
+      showHeader: widget._showHeader && !showSelectionBar,
+      onSort: _onSort,
+      onResizeUpdate: widget._enableColumnResize
+          ? _controller.setColumnWidth
+          : null,
+      selectionMode: widget._selectionMode,
+      onRowTap: widget._onRowTap,
+      onRowDoubleTap: widget._onRowDoubleTap,
+      onSelectionChanged: widget._onSelectionChanged,
+    );
 
     // ── Full table layout ────────────────────────────────────────────────────
     return Column(

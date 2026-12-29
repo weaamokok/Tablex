@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'enums.dart';
 import '../renderer/cell_context.dart';
 
@@ -144,8 +145,7 @@ abstract class TablexColumnBase<TRow> {
     dynamic currentValue,
     void Function(dynamic) onSubmit,
     VoidCallback onCancel,
-  ) =>
-      null;
+  ) => null;
 }
 
 /// A strongly-typed column descriptor.
@@ -205,7 +205,7 @@ class TablexColumn<TRow, TValue> extends TablexColumnBase<TRow> {
   /// Use [TablexRenderers] for ready-made renderers (currency, status chip,
   /// identifier, actions, …).
   final Widget Function(TRow row, TValue? value, TablexCellContext context)?
-      cellRenderer;
+  cellRenderer;
 
   /// Optional value-to-string formatter used when no [cellRenderer] is set.
   /// Falls back to `value.toString()` when both are `null`.
@@ -227,7 +227,8 @@ class TablexColumn<TRow, TValue> extends TablexColumnBase<TRow> {
     TValue currentValue,
     void Function(TValue) onSubmit,
     VoidCallback onCancel,
-  )? editRenderer;
+  )?
+  editRenderer;
 
   @override
   TValue extractValue(TRow row) => valueGetter(row);
@@ -290,9 +291,9 @@ class TablexColumnGroup {
     this.backgroundColor,
     this.titleTextAlign = TextAlign.center,
   }) : assert(
-          (fields == null) != (children == null),
-          'Exactly one of fields or children must be set',
-        );
+         (fields == null) != (children == null),
+         'Exactly one of fields or children must be set',
+       );
 
   /// Spanning header label.
   final String title;

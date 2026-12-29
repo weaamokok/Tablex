@@ -6,6 +6,7 @@
 // Run `dart run build_runner build` to regenerate from the YAML source files.
 
 import 'dart:ui';
+
 import 'package:flutter/widgets.dart';
 
 // ============================================================================
@@ -131,7 +132,8 @@ enum TablexLocale {
 /// }
 /// ```
 TablexStrings tablexStrings(BuildContext context) {
-  final locale = Localizations.maybeLocaleOf(context) ??
+  final locale =
+      Localizations.maybeLocaleOf(context) ??
       PlatformDispatcher.instance.locale;
   return TablexStrings.of(TablexLocale.fromLocale(locale));
 }

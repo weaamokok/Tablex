@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+
 import '../../model/column.dart';
 import '../../model/enums.dart';
 import '../../model/row.dart';
@@ -64,12 +65,16 @@ class TablexCellWidget<TRow> extends StatelessWidget {
       if (built != null) {
         content = built;
       } else if (rawValue == null) {
-        final placeholder = column.emptyCellPlaceholder ??
+        final placeholder =
+            column.emptyCellPlaceholder ??
             theme.emptyCellPlaceholder ??
             (column.showEmptyAsDash ? '—' : null);
         if (placeholder != null) {
-          content = _textCell(placeholder, context,
-              selectable: theme.enableTextSelection);
+          content = _textCell(
+            placeholder,
+            context,
+            selectable: theme.enableTextSelection,
+          );
         } else {
           content = _buildDefaultForType(context, rawValue, ctx);
         }
@@ -78,12 +83,13 @@ class TablexCellWidget<TRow> extends StatelessWidget {
       }
     }
 
-    final bgColor = column.backgroundColor ??
+    final bgColor =
+        column.backgroundColor ??
         (isSelected
             ? theme.rowSelectedColor
             : isHovered
-                ? theme.rowHoverColor
-                : (rowIndex.isEven ? theme.rowEvenColor : theme.rowOddColor));
+            ? theme.rowHoverColor
+            : (rowIndex.isEven ? theme.rowEvenColor : theme.rowOddColor));
 
     return Container(
       width: width,
@@ -94,12 +100,18 @@ class TablexCellWidget<TRow> extends StatelessWidget {
   }
 
   Widget _buildDefaultForType(
-      BuildContext context, dynamic rawValue, TablexCellContext ctx) {
+    BuildContext context,
+    dynamic rawValue,
+    TablexCellContext ctx,
+  ) {
     final type = column.type;
 
     if (type == TablexColumnType.id || type == TablexColumnType.identifier) {
       return TablexRenderers.identifier<TRow>()(
-          row.data, rawValue?.toString() ?? '', ctx);
+        row.data,
+        rawValue?.toString() ?? '',
+        ctx,
+      );
     }
 
     if (type == TablexColumnType.boolean && rawValue is bool) {
@@ -124,16 +136,23 @@ class TablexCellWidget<TRow> extends StatelessWidget {
     if (type == TablexColumnType.number) {
       // Numbers right-align by default for readability, but an explicit
       // column.textAlign always wins.
-      return _textCell(formatted, context,
-          endAlign: column.textAlign == null,
-          selectable: theme.enableTextSelection);
+      return _textCell(
+        formatted,
+        context,
+        endAlign: column.textAlign == null,
+        selectable: theme.enableTextSelection,
+      );
     }
 
     return _textCell(formatted, context, selectable: theme.enableTextSelection);
   }
 
-  Widget _textCell(String text, BuildContext context,
-      {bool endAlign = false, bool selectable = false}) {
+  Widget _textCell(
+    String text,
+    BuildContext context, {
+    bool endAlign = false,
+    bool selectable = false,
+  }) {
     final appDirection = Directionality.of(context);
     final isAppLtr = appDirection == TextDirection.ltr;
 
@@ -166,7 +185,7 @@ class TablexCellWidget<TRow> extends StatelessWidget {
 
     final style =
         theme.cellTextStyle?.copyWith(overflow: TextOverflow.ellipsis) ??
-            const TextStyle(overflow: TextOverflow.ellipsis);
+        const TextStyle(overflow: TextOverflow.ellipsis);
     return Padding(
       padding: theme.cellPadding,
       child: Align(
@@ -317,7 +336,9 @@ class _DefaultEditCellState extends State<_DefaultEditCell> {
       case TablexColumnType.number:
       case TablexColumnType.currency:
         return const TextInputType.numberWithOptions(
-            decimal: true, signed: true);
+          decimal: true,
+          signed: true,
+        );
       default:
         return TextInputType.text;
     }
@@ -387,7 +408,8 @@ class _DefaultEditCellState extends State<_DefaultEditCell> {
             style: widget.theme.cellTextStyle,
             keyboardType: _keyboardType,
             textAlign: _resolvedTextAlign,
-            decoration: widget.theme.editInputDecoration ??
+            decoration:
+                widget.theme.editInputDecoration ??
                 const InputDecoration(
                   isDense: true,
                   contentPadding: EdgeInsets.symmetric(vertical: 4),

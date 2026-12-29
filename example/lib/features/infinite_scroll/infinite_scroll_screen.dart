@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:tablex/tablex.dart';
 import 'package:tablex_example/domain/employee.dart';
@@ -29,10 +29,7 @@ Future<TablexFetchResult<Employee>> _fakeInfiniteFetch(
   final total = data.length;
   final start = (query.page - 1) * query.pageSize;
   final end = (start + query.pageSize).clamp(0, total);
-  return TablexFetchResult(
-    rows: data.sublist(start, end),
-    totalRows: total,
-  );
+  return TablexFetchResult(rows: data.sublist(start, end), totalRows: total);
 }
 
 class InfiniteScrollScreen extends StatelessWidget {
@@ -41,19 +38,19 @@ class InfiniteScrollScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     TablexRow<Employee> employeeRowBuilder(Employee e) => TablexRow(
-          data: e,
-          key: e.id.toString(),
-          cells: {
-            'id': e.id,
-            'name': e.name,
-            'department': e.department,
-            'salary': e.salary,
-            'joinDate': e.joinDate,
-            'status': e.status,
-            'isManager': e.isManager,
-            'actions': null,
-          },
-        );
+      data: e,
+      key: e.id.toString(),
+      cells: {
+        'id': e.id,
+        'name': e.name,
+        'department': e.department,
+        'salary': e.salary,
+        'joinDate': e.joinDate,
+        'status': e.status,
+        'isManager': e.isManager,
+        'actions': null,
+      },
+    );
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -61,9 +58,8 @@ class InfiniteScrollScreen extends StatelessWidget {
         children: [
           Text(
             'Infinite Scroll',
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+            style: Theme.of(context).textTheme.titleLarge
+                ?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 4),
           Text(
@@ -97,9 +93,10 @@ class InfiniteScrollScreen extends StatelessWidget {
                   textAlign: TextAlign.end,
                   valueGetter: (e) => e.salary,
                   cellRenderer: TablexRenderers.currency(
-                      symbol: '\$',
-                      negativeColor: Colors.redAccent,
-                      positiveColor: Colors.green),
+                    symbol: '\$',
+                    negativeColor: Colors.redAccent,
+                    positiveColor: Colors.green,
+                  ),
                 ),
                 TablexColumn<Employee, EmployeeStatus>(
                   fieldKey: 'status',
@@ -127,8 +124,10 @@ class InfiniteScrollScreen extends StatelessWidget {
               density: TablexDensity.compact,
               fetchSize: 50,
               loadingBuilder: TablexLoadingBuilder(
-                skeletonData:
-                    List.generate(20, (i) => makeEmployee(i + 1, Random(i))),
+                skeletonData: List.generate(
+                  20,
+                  (i) => makeEmployee(i + 1, Random(i)),
+                ),
                 builder: (context, table) =>
                     Skeletonizer(enabled: true, child: table),
               ),

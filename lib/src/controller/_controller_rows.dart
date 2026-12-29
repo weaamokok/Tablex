@@ -4,11 +4,15 @@ extension TablexControllerRows<T> on TablexController<T> {
   // ── Read ──────────────────────────────────────────────────────────────────
 
   /// All rows currently held by the controller, in display order.
-  List<TablexRow<T>> get rows => _rowOrder.map((k) {
-        assert(_rowMap.containsKey(k),
-            'Row key "$k" is in _rowOrder but missing from _rowMap — this is a controller bug');
+  List<TablexRow<T>> get rows => _rowOrder
+      .map((k) {
+        assert(
+          _rowMap.containsKey(k),
+          'Row key "$k" is in _rowOrder but missing from _rowMap — this is a controller bug',
+        );
         return _rowMap[k]!;
-      }).toList(growable: false);
+      })
+      .toList(growable: false);
 
   /// Number of rows currently held by the controller.
   int get rowCount => _rowOrder.length;
@@ -47,7 +51,11 @@ extension TablexControllerRows<T> on TablexController<T> {
       final row = rowBuilder(item);
       final key = row.key ?? _generateKey();
       _rowMap[key] = TablexRow<T>(
-          data: row.data, cells: row.cells, key: key, checked: row.checked);
+        data: row.data,
+        cells: row.cells,
+        key: key,
+        checked: row.checked,
+      );
       _rowOrder.add(key);
     }
     _state = _state.copyWith(
@@ -69,7 +77,11 @@ extension TablexControllerRows<T> on TablexController<T> {
       final row = rowBuilder(item);
       final key = row.key ?? _generateKey();
       _rowMap[key] = TablexRow<T>(
-          data: row.data, cells: row.cells, key: key, checked: row.checked);
+        data: row.data,
+        cells: row.cells,
+        key: key,
+        checked: row.checked,
+      );
       _rowOrder.add(key);
     }
     _state = _state.copyWith(isInitialized: true);
@@ -90,7 +102,11 @@ extension TablexControllerRows<T> on TablexController<T> {
       final row = rowBuilder(item);
       final key = row.key ?? _generateKey();
       _rowMap[key] = TablexRow<T>(
-          data: row.data, cells: row.cells, key: key, checked: row.checked);
+        data: row.data,
+        cells: row.cells,
+        key: key,
+        checked: row.checked,
+      );
       newKeys.add(key);
     }
     _rowOrder.insertAll(0, newKeys);
@@ -109,8 +125,10 @@ extension TablexControllerRows<T> on TablexController<T> {
     final evicted = _rowOrder.sublist(0, n);
     _rowOrder.removeRange(0, n);
     for (final key in evicted) {
-      assert(_rowMap.containsKey(key),
-          'Row key "$key" missing from _rowMap during removeFirstRows — controller bug');
+      assert(
+        _rowMap.containsKey(key),
+        'Row key "$key" missing from _rowMap during removeFirstRows — controller bug',
+      );
       _rowMap.remove(key);
     }
     _notify();
@@ -128,8 +146,10 @@ extension TablexControllerRows<T> on TablexController<T> {
     final evicted = _rowOrder.sublist(start);
     _rowOrder.removeRange(start, _rowOrder.length);
     for (final key in evicted) {
-      assert(_rowMap.containsKey(key),
-          'Row key "$key" missing from _rowMap during removeLastRows — controller bug');
+      assert(
+        _rowMap.containsKey(key),
+        'Row key "$key" missing from _rowMap during removeLastRows — controller bug',
+      );
       _rowMap.remove(key);
     }
     _notify();
@@ -151,10 +171,11 @@ extension TablexControllerRows<T> on TablexController<T> {
     final existingKey = _rowOrder[index];
     final row = rowBuilder(item);
     _rowMap[existingKey] = TablexRow<T>(
-        data: row.data,
-        cells: row.cells,
-        key: existingKey,
-        checked: row.checked);
+      data: row.data,
+      cells: row.cells,
+      key: existingKey,
+      checked: row.checked,
+    );
     _notify();
   }
 

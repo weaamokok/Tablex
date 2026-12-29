@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../model/enums.dart';
 
 /// Runtime metadata passed to every [TablexColumn.cellRenderer] callback.

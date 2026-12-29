@@ -42,10 +42,7 @@ class TablexActiveFilter {
 /// [extra] can carry any domain-specific data your UI needs (e.g. aggregate
 /// totals) — the grid itself ignores it.
 class TablexResponseMeta {
-  const TablexResponseMeta({
-    this.filters = const [],
-    this.extra = const {},
-  });
+  const TablexResponseMeta({this.filters = const [], this.extra = const {}});
 
   /// Server-driven filter controls to render in the filter bar.
   final List<TablexActiveFilter> filters;
@@ -113,8 +110,7 @@ class TablexFetchResult<T> {
   final TablexResponseMeta? meta;
 
   int effectiveTotalPages(int pageSize) =>
-      totalPages ??
-      (totalRows > 0 ? (totalRows / pageSize).ceil() : 0);
+      totalPages ?? (totalRows > 0 ? (totalRows / pageSize).ceil() : 0);
 }
 
 /// Signature of the async data-fetch callback used by [Tablex.lazyPaged]

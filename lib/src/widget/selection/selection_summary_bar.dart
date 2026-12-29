@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../i18n/strings.g.dart';
 import '../../theme/grid_theme.dart';
 import '../../theme/grid_theme_data.dart';
@@ -70,18 +71,21 @@ class _TablexSelectionSummaryBarState extends State<TablexSelectionSummaryBar> {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final resolvedTheme =
-        (TablexTheme.maybeOf(context) ?? const TablexThemeData())
-            .resolve(context);
+        (TablexTheme.maybeOf(context) ?? const TablexThemeData()).resolve(
+          context,
+        );
     final cb = resolvedTheme.checkboxTheme ?? const TablexCheckboxTheme();
-    final hasExport = widget.onExportSelectedCsv != null ||
+    final hasExport =
+        widget.onExportSelectedCsv != null ||
         widget.onExportSelectedExcel != null ||
         widget.onExportSelectedPdf != null;
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-          color: resolvedTheme.selectionSummaryBarColor,
-          borderRadius: resolvedTheme.borderRadius),
+        color: resolvedTheme.selectionSummaryBarColor,
+        borderRadius: resolvedTheme.borderRadius,
+      ),
       child: Row(
         children: [
           if (widget.onSelectAll != null) ...[
@@ -90,7 +94,8 @@ class _TablexSelectionSummaryBarState extends State<TablexSelectionSummaryBar> {
               height: cb.size,
               child: Checkbox(
                 tristate: true,
-                value: widget.totalCount != null &&
+                value:
+                    widget.totalCount != null &&
                         widget.totalCount! > 0 &&
                         widget.count == widget.totalCount
                     ? true
@@ -115,9 +120,7 @@ class _TablexSelectionSummaryBarState extends State<TablexSelectionSummaryBar> {
             ),
             const SizedBox(width: 4),
           ],
-          const SizedBox(
-            width: 50,
-          ),
+          const SizedBox(width: 50),
           Text(
             tablexStrings(context).selected(widget.count),
             style: TextStyle(
@@ -135,8 +138,9 @@ class _TablexSelectionSummaryBarState extends State<TablexSelectionSummaryBar> {
                 tooltip: 'Export selected as CSV',
                 color: cs.onPrimaryContainer,
                 visualDensity: VisualDensity.compact,
-                onPressed:
-                    _busy ? null : () => _run(widget.onExportSelectedCsv!),
+                onPressed: _busy
+                    ? null
+                    : () => _run(widget.onExportSelectedCsv!),
               ),
             if (widget.onExportSelectedExcel != null)
               IconButton(
@@ -144,8 +148,9 @@ class _TablexSelectionSummaryBarState extends State<TablexSelectionSummaryBar> {
                 tooltip: 'Export selected as Excel',
                 color: cs.onPrimaryContainer,
                 visualDensity: VisualDensity.compact,
-                onPressed:
-                    _busy ? null : () => _run(widget.onExportSelectedExcel!),
+                onPressed: _busy
+                    ? null
+                    : () => _run(widget.onExportSelectedExcel!),
               ),
             if (widget.onExportSelectedPdf != null)
               IconButton(
@@ -153,8 +158,9 @@ class _TablexSelectionSummaryBarState extends State<TablexSelectionSummaryBar> {
                 tooltip: 'Export selected as PDF',
                 color: cs.onPrimaryContainer,
                 visualDensity: VisualDensity.compact,
-                onPressed:
-                    _busy ? null : () => _run(widget.onExportSelectedPdf!),
+                onPressed: _busy
+                    ? null
+                    : () => _run(widget.onExportSelectedPdf!),
               ),
             if (_busy)
               Padding(

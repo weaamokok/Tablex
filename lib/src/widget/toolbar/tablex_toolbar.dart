@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../../controller/controller.dart';
@@ -180,7 +180,8 @@ class TablexToolbar<T> extends StatefulWidget {
     TablexColumnBase<T> column,
     bool isVisible,
     VoidCallback onToggle,
-  )? columnTileBuilder;
+  )?
+  columnTileBuilder;
 
   @override
   State<TablexToolbar<T>> createState() => _TablexToolbarState<T>();
@@ -207,8 +208,7 @@ class _TablexToolbarState<T> extends State<TablexToolbar<T>> {
   // ---------------------------------------------------------------------------
   // Export
 
-  bool get _hasSelection =>
-      widget.controller.selectedRows.isNotEmpty;
+  bool get _hasSelection => widget.controller.selectedRows.isNotEmpty;
 
   Future<void> _exportCsv() async {
     final csv = _hasSelection
@@ -318,14 +318,16 @@ class _TablexToolbarState<T> extends State<TablexToolbar<T>> {
               const Spacer(),
               if (_hasImportCsv)
                 _ToolbarIconButton(
-                  icon: widget.importCsvIcon ??
+                  icon:
+                      widget.importCsvIcon ??
                       const Icon(Icons.upload_outlined, size: 18),
                   tooltip: 'Import CSV',
                   onPressed: _busy ? null : () => _run(_importCsv),
                 ),
               if (_hasImportExcel)
                 _ToolbarIconButton(
-                  icon: widget.importExcelIcon ??
+                  icon:
+                      widget.importExcelIcon ??
                       const Icon(Icons.upload_file_outlined, size: 18),
                   tooltip: 'Import Excel',
                   onPressed: _busy ? null : () => _run(_importExcel),
@@ -335,7 +337,7 @@ class _TablexToolbarState<T> extends State<TablexToolbar<T>> {
               if (widget.showExport)
                 ListenableBuilder(
                   listenable: widget.controller,
-                  builder: (_, __) {
+                  builder: (_, _) {
                     final n = widget.controller.selectedRows.length;
                     final hasSel = n > 0;
                     final csvTip = hasSel
@@ -351,21 +353,26 @@ class _TablexToolbarState<T> extends State<TablexToolbar<T>> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         _ToolbarIconButton(
-                          icon: widget.exportCsvIcon ??
+                          icon:
+                              widget.exportCsvIcon ??
                               const Icon(Icons.download_outlined, size: 18),
                           tooltip: csvTip,
                           onPressed: _busy ? null : () => _run(_exportCsv),
                         ),
                         _ToolbarIconButton(
-                          icon: widget.exportExcelIcon ??
+                          icon:
+                              widget.exportExcelIcon ??
                               const Icon(Icons.table_chart_outlined, size: 18),
                           tooltip: xlTip,
                           onPressed: _busy ? null : () => _run(_exportExcel),
                         ),
                         _ToolbarIconButton(
-                          icon: widget.exportPdfIcon ??
-                              const Icon(Icons.picture_as_pdf_outlined,
-                                  size: 18),
+                          icon:
+                              widget.exportPdfIcon ??
+                              const Icon(
+                                Icons.picture_as_pdf_outlined,
+                                size: 18,
+                              ),
                           tooltip: pdfTip,
                           onPressed: _busy ? null : () => _run(_exportPdf),
                         ),
@@ -422,10 +429,7 @@ class _ToolbarDivider extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       height: 20,
-      child: VerticalDivider(
-        width: 12,
-        color: Theme.of(context).dividerColor,
-      ),
+      child: VerticalDivider(width: 12, color: Theme.of(context).dividerColor),
     );
   }
 }

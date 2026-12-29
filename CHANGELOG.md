@@ -1,3 +1,23 @@
+## 0.8.0
+
+### Breaking changes
+
+* **Minimum SDK is now Flutter 3.47 / Dart 3.13** — required by `material_ui`. Projects on older SDKs keep resolving to 0.7.x.
+
+* **Migrated from `package:flutter/material.dart` to `package:material_ui`** — Flutter deprecated its built-in Material library in 3.47. Tablex now reads its theme and localizations from `material_ui`, so the host app should use `MaterialApp` and `Theme` from `package:material_ui/material_ui.dart` too. Run `dart fix --apply --code=migrate_design_widgets` in your app to migrate its imports.
+
+* **iOS 14.0 is the minimum deployment target** — required by `file_picker` 13.
+
+### Improvements
+
+* **WASM-compatible on web** — `excel` depended on an `archive` version that imports `dart:js`. It is replaced by `excel_plus`, a maintained drop-in fork. The Tablex export and import API is unchanged.
+
+* **Excel import reads formula results** — numeric formulas now import as their last calculated value instead of the formula text. Boolean formula results import as `1` / `0` rather than `true` / `false`.
+
+* **Updated dependencies** — `file_picker` 13 and `pdf` 3.14.
+
+---
+
 ## 0.7.12
 
 ### Breaking changes

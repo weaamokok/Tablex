@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../controller/controller.dart';
 import '../../controller/state.dart';
 import '../../model/column.dart';
@@ -10,7 +11,10 @@ import '../../../i18n/strings.g.dart';
 import 'cell_widget.dart';
 
 typedef _RowNavigateCallback = void Function(
-    String field, dynamic value, TablexEditDirection direction);
+  String field,
+  dynamic value,
+  TablexEditDirection direction,
+);
 
 const double _kCheckboxWidth = 48.0;
 
@@ -54,7 +58,8 @@ class TablexBody<TRow> extends StatelessWidget {
             final rows = controller.rows;
             if (rows.isEmpty) {
               return Center(
-                child: noDataWidget ??
+                child:
+                    noDataWidget ??
                     Padding(
                       padding: const EdgeInsets.all(32),
                       child: Text(
@@ -73,7 +78,7 @@ class TablexBody<TRow> extends StatelessWidget {
 
             final showCheckboxes =
                 selectionMode == TablexSelectionMode.multiple &&
-                    visible.isNotEmpty;
+                visible.isNotEmpty;
 
             final totalWidth = visible.fold<double>(
               showCheckboxes ? _kCheckboxWidth : 0.0,
@@ -182,8 +187,10 @@ class TablexBody<TRow> extends StatelessWidget {
               child: SingleChildScrollView(
                 controller: horizontalScrollController,
                 scrollDirection: Axis.horizontal,
-                child:
-                    SizedBox(width: effectiveTotalWidth, child: verticalList),
+                child: SizedBox(
+                  width: effectiveTotalWidth,
+                  child: verticalList,
+                ),
               ),
             );
           },
@@ -278,7 +285,8 @@ class _TablexBodyRowState<TRow> extends State<_TablexBodyRow<TRow>> {
               ),
             ...widget.visible.map((col) {
               final w = widget.columnWidths[col.fieldKey] ?? col.width ?? 150.0;
-              final isEditing = widget.state.editingRowIndex == index &&
+              final isEditing =
+                  widget.state.editingRowIndex == index &&
                   widget.state.editingField == col.fieldKey;
 
               Widget cell = TablexCellWidget<TRow>(
@@ -308,7 +316,9 @@ class _TablexBodyRowState<TRow> extends State<_TablexBodyRow<TRow>> {
                   cell = GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => widget.onEditConfirm(
-                        col.fieldKey, !(current as bool? ?? false)),
+                      col.fieldKey,
+                      !(current as bool? ?? false),
+                    ),
                     child: MouseRegion(
                       cursor: SystemMouseCursors.click,
                       child: cell,
@@ -351,8 +361,10 @@ void _commitEdit<TRow>({
   required dynamic newValue,
 }) {
   controller.updateCell(rowIndex, field, newValue);
-  final col = visible.firstWhere((c) => c.fieldKey == field,
-      orElse: () => visible.first);
+  final col = visible.firstWhere(
+    (c) => c.fieldKey == field,
+    orElse: () => visible.first,
+  );
   col.handleEdit(rows[rowIndex].data, newValue);
   controller.confirmEdit(rowIndex, field);
 }
@@ -377,16 +389,18 @@ void _commitEdit<TRow>({
   final lastRow = controller.rowCount - 1;
 
   return switch (direction) {
-    TablexEditDirection.tabForward => colIdx < lastCol
-        ? (rowIndex, editable[colIdx + 1].fieldKey)
-        : rowIndex < lastRow
-            ? (rowIndex + 1, editable.first.fieldKey)
-            : null,
-    TablexEditDirection.tabBackward => colIdx > 0
-        ? (rowIndex, editable[colIdx - 1].fieldKey)
-        : rowIndex > 0
-            ? (rowIndex - 1, editable.last.fieldKey)
-            : null,
+    TablexEditDirection.tabForward =>
+      colIdx < lastCol
+          ? (rowIndex, editable[colIdx + 1].fieldKey)
+          : rowIndex < lastRow
+          ? (rowIndex + 1, editable.first.fieldKey)
+          : null,
+    TablexEditDirection.tabBackward =>
+      colIdx > 0
+          ? (rowIndex, editable[colIdx - 1].fieldKey)
+          : rowIndex > 0
+          ? (rowIndex - 1, editable.last.fieldKey)
+          : null,
     TablexEditDirection.arrowDown =>
       rowIndex < lastRow ? (rowIndex + 1, field) : null,
     TablexEditDirection.arrowUp => rowIndex > 0 ? (rowIndex - 1, field) : null,
@@ -414,8 +428,10 @@ void _scrollToRow({
     );
   } else if (rowBottom > viewBottom) {
     scrollController.animateTo(
-      (rowBottom - position.viewportDimension)
-          .clamp(0.0, position.maxScrollExtent),
+      (rowBottom - position.viewportDimension).clamp(
+        0.0,
+        position.maxScrollExtent,
+      ),
       duration: const Duration(milliseconds: 120),
       curve: Curves.easeOut,
     );
@@ -448,8 +464,8 @@ class _RowCheckbox extends StatelessWidget {
     final bgColor = isSelected
         ? theme.rowSelectedColor
         : isHovered
-            ? theme.rowHoverColor
-            : (rowIndex.isEven ? theme.rowEvenColor : theme.rowOddColor);
+        ? theme.rowHoverColor
+        : (rowIndex.isEven ? theme.rowEvenColor : theme.rowOddColor);
 
     final cb = theme.checkboxTheme ?? const TablexCheckboxTheme();
     final cs = Theme.of(context).colorScheme;

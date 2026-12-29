@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../theme/grid_theme_data.dart';
 
 class TablexPageSizeSelector extends StatelessWidget {
@@ -17,8 +18,9 @@ class TablexPageSizeSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final effectiveValue =
-        options.contains(currentSize) ? currentSize : options.first;
+    final effectiveValue = options.contains(currentSize)
+        ? currentSize
+        : options.first;
     return DropdownButton<int>(
       value: effectiveValue,
       items: options

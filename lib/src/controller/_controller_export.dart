@@ -139,6 +139,8 @@ String _cellValueToString(CellValue? value) {
   if (value is IntCellValue) return value.value.toString();
   if (value is DoubleCellValue) return value.value.toString();
   if (value is BoolCellValue) return value.value.toString();
+  // Import what the user sees in the sheet: the formula's last result.
+  if (value is FormulaCellValue) return value.cachedValue ?? value.formula;
   if (value is DateCellValue) {
     return value.asDateTimeLocal().toIso8601String().split('T').first;
   }
@@ -162,13 +164,15 @@ extension TablexControllerExport<T> on TablexController<T> {
   // ── Private helpers ─────────────────────────────────────────────────────────
 
   List<TablexColumnBase<T>> _visibleColumns(
-          List<TablexColumnBase<T>> columns) =>
-      columns
-          .where((c) =>
-              !c.hide &&
-              !isColumnHidden(c.fieldKey) &&
-              c.type != TablexColumnType.action)
-          .toList(growable: false);
+    List<TablexColumnBase<T>> columns,
+  ) => columns
+      .where(
+        (c) =>
+            !c.hide &&
+            !isColumnHidden(c.fieldKey) &&
+            c.type != TablexColumnType.action,
+      )
+      .toList(growable: false);
 
   /// Converts a cell to a display string for export (CSV / Excel / PDF).
   ///
@@ -197,10 +201,15 @@ extension TablexControllerExport<T> on TablexController<T> {
     buffer.writeln(visible.map((c) => _csvCell(c.title)).join(','));
     for (final key in keys) {
       final row = _rowMap[key]!;
-      buffer.writeln(visible
-          .map((col) =>
-              _csvCell(_exportString(col, row.data, row.cells[col.fieldKey])))
-          .join(','));
+      buffer.writeln(
+        visible
+            .map(
+              (col) => _csvCell(
+                _exportString(col, row.data, row.cells[col.fieldKey]),
+              ),
+            )
+            .join(','),
+      );
     }
     return buffer.toString();
   }
@@ -217,14 +226,17 @@ extension TablexControllerExport<T> on TablexController<T> {
       workbook.delete(defaultSheet);
     }
     sheet.appendRow(
-        visible.map<CellValue>((c) => TextCellValue(c.title)).toList());
+      visible.map<CellValue>((c) => TextCellValue(c.title)).toList(),
+    );
     for (final key in keys) {
       final row = _rowMap[key]!;
-      sheet.appendRow(visible.map<CellValue>((col) {
-        final raw = row.cells[col.fieldKey];
-        if (raw == null) return TextCellValue('');
-        return _toCellValue(raw, _exportString(col, row.data, raw));
-      }).toList());
+      sheet.appendRow(
+        visible.map<CellValue>((col) {
+          final raw = row.cells[col.fieldKey];
+          if (raw == null) return TextCellValue('');
+          return _toCellValue(raw, _exportString(col, row.data, raw));
+        }).toList(),
+      );
     }
     final encoded = workbook.encode();
     if (encoded == null) throw StateError('Excel encoding produced no output.');
@@ -245,15 +257,19 @@ extension TablexControllerExport<T> on TablexController<T> {
     }).toList();
 
     final isNumericCol = visible
-        .map((c) =>
-            c.type == TablexColumnType.number ||
-            c.type == TablexColumnType.currency)
+        .map(
+          (c) =>
+              c.type == TablexColumnType.number ||
+              c.type == TablexColumnType.currency,
+        )
         .toList();
 
     // Prefer pre-built pw.Font (e.g. from PdfGoogleFonts); fall back to ByteData.
-    final cellFont = config.font ??
+    final cellFont =
+        config.font ??
         (config.fontData != null ? pw.Font.ttf(config.fontData!) : null);
-    final headerFont = config.fontBold ??
+    final headerFont =
+        config.fontBold ??
         config.font ??
         (config.fontBoldData != null
             ? pw.Font.ttf(config.fontBoldData!)
@@ -261,14 +277,16 @@ extension TablexControllerExport<T> on TablexController<T> {
 
     // Use caller-supplied direction if given; otherwise auto-detect from
     // content (same logic as grid cells).
-    final isRtl = config.isRtl ??
+    final isRtl =
+        config.isRtl ??
         (rows.any((row) => row.any(_isPdfRtlText)) ||
             headers.any(_isPdfRtlText));
     final textDirection = isRtl ? pw.TextDirection.rtl : pw.TextDirection.ltr;
 
     final doc = pw.Document();
-    final pageFormat =
-        visible.length > 6 ? PdfPageFormat.a4.landscape : PdfPageFormat.a4;
+    final pageFormat = visible.length > 6
+        ? PdfPageFormat.a4.landscape
+        : PdfPageFormat.a4;
 
     doc.addPage(
       pw.MultiPage(
@@ -286,25 +304,24 @@ extension TablexControllerExport<T> on TablexController<T> {
                 fontSize: 9,
                 font: headerFont,
               ),
-              headerDecoration:
-                  const pw.BoxDecoration(color: PdfColors.blueGrey800),
+              headerDecoration: const pw.BoxDecoration(
+                color: PdfColors.blueGrey800,
+              ),
               cellStyle: pw.TextStyle(fontSize: 8, font: cellFont),
-              oddRowDecoration:
-                  const pw.BoxDecoration(color: PdfColors.grey100),
+              oddRowDecoration: const pw.BoxDecoration(
+                color: PdfColors.grey100,
+              ),
               cellAlignments: {
                 for (int i = 0; i < visible.length; i++)
                   i: isNumericCol[i]
                       ? (isRtl
-                          ? pw.Alignment.centerLeft
-                          : pw.Alignment.centerRight)
+                            ? pw.Alignment.centerLeft
+                            : pw.Alignment.centerRight)
                       : (isRtl
-                          ? pw.Alignment.centerRight
-                          : pw.Alignment.centerLeft),
+                            ? pw.Alignment.centerRight
+                            : pw.Alignment.centerLeft),
               },
-              border: pw.TableBorder.all(
-                color: PdfColors.grey300,
-                width: 0.5,
-              ),
+              border: pw.TableBorder.all(color: PdfColors.grey300, width: 0.5),
             ),
           ),
         ],
@@ -335,7 +352,9 @@ extension TablexControllerExport<T> on TablexController<T> {
   String exportSelectedToCsv(List<TablexColumnBase<T>> columns) {
     _checkDisposed();
     return _buildCsv(
-        _visibleColumns(columns), _keysForItems(_state.selectedRows));
+      _visibleColumns(columns),
+      _keysForItems(_state.selectedRows),
+    );
   }
 
   /// Imports rows from a CSV string.
@@ -386,7 +405,11 @@ extension TablexControllerExport<T> on TablexController<T> {
       final row = rowFactory(map);
       final key = row.key ?? _generateKey();
       _rowMap[key] = TablexRow<T>(
-          data: row.data, cells: row.cells, key: key, checked: row.checked);
+        data: row.data,
+        cells: row.cells,
+        key: key,
+        checked: row.checked,
+      );
       _rowOrder.add(key);
     }
 
@@ -420,8 +443,11 @@ extension TablexControllerExport<T> on TablexController<T> {
     String sheetName = 'Sheet1',
   }) {
     _checkDisposed();
-    return _buildExcel(_visibleColumns(columns),
-        _keysForItems(_state.selectedRows), sheetName);
+    return _buildExcel(
+      _visibleColumns(columns),
+      _keysForItems(_state.selectedRows),
+      sheetName,
+    );
   }
 
   /// Serialises **all currently loaded rows** to a PDF byte array.
@@ -500,8 +526,8 @@ extension TablexControllerExport<T> on TablexController<T> {
 
     final keys = hasHeader
         ? dataRows.first
-            .map((c) => _cellValueToString(c?.value))
-            .toList(growable: false)
+              .map((c) => _cellValueToString(c?.value))
+              .toList(growable: false)
         : (fieldKeys ?? List.generate(dataRows.first.length, (i) => 'col$i'));
     final dataStart = hasHeader ? 1 : 0;
 
@@ -519,7 +545,11 @@ extension TablexControllerExport<T> on TablexController<T> {
       final row = rowFactory(map);
       final key = row.key ?? _generateKey();
       _rowMap[key] = TablexRow<T>(
-          data: row.data, cells: row.cells, key: key, checked: row.checked);
+        data: row.data,
+        cells: row.cells,
+        key: key,
+        checked: row.checked,
+      );
       _rowOrder.add(key);
     }
 

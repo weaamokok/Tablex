@@ -1,8 +1,9 @@
-import 'package:excel/excel.dart';
+import 'package:excel_plus/excel_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:flutter/scheduler.dart';
+
 import '../model/column.dart';
 import '../model/enums.dart';
 import '../model/query.dart';
@@ -52,10 +53,9 @@ class TablexController<T> extends ChangeNotifier {
   /// respect the mode from the start.
   TablexController({
     TablexQuery initialQuery = const TablexQuery(),
-    TablexSelectionMode selectionMode = TablexSelectionMode.none,
+    this._selectionMode = TablexSelectionMode.none,
     this.pdfConfig = const TablexPdfConfig(),
-  })  : _selectionMode = selectionMode,
-        _state = TablexState<T>(query: initialQuery);
+  }) : _state = TablexState<T>(query: initialQuery);
 
   // ---------------------------------------------------------------------------
   // Internal state

@@ -1,18 +1,24 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tablex/tablex.dart';
 
 // Helper: pump a MaterialApp and expose BuildContext for theme resolution
-Future<BuildContext> _pumpContext(WidgetTester tester,
-    {ThemeData? theme}) async {
+Future<BuildContext> _pumpContext(
+  WidgetTester tester, {
+  ThemeData? theme,
+}) async {
   late BuildContext ctx;
-  await tester.pumpWidget(MaterialApp(
-    theme: theme,
-    home: Builder(builder: (c) {
-      ctx = c;
-      return const SizedBox.shrink();
-    }),
-  ));
+  await tester.pumpWidget(
+    MaterialApp(
+      theme: theme,
+      home: Builder(
+        builder: (c) {
+          ctx = c;
+          return const SizedBox.shrink();
+        },
+      ),
+    ),
+  );
   return ctx;
 }
 
@@ -58,7 +64,8 @@ void main() {
     testWidgets('resolve preserves non-null shape', (tester) async {
       final ctx = await _pumpContext(tester);
       const shape = RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(4)));
+        borderRadius: BorderRadius.all(Radius.circular(4)),
+      );
       final resolved = const TablexCheckboxTheme(shape: shape).resolve(ctx);
       expect(resolved.shape, shape);
     });
@@ -81,7 +88,10 @@ void main() {
 
     test('copyWith with no arguments produces equal object', () {
       const original = TablexCheckboxTheme(
-          activeColor: Colors.teal, borderWidth: 2.0, size: 16.0);
+        activeColor: Colors.teal,
+        borderWidth: 2.0,
+        size: 16.0,
+      );
       final copy = original.copyWith();
       expect(copy.activeColor, original.activeColor);
       expect(copy.borderWidth, original.borderWidth);

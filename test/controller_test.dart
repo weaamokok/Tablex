@@ -24,9 +24,15 @@ const _carol = _Item(3, 'Carol');
 
 final _cols = <TablexColumnBase<_Item>>[
   TablexColumn<_Item, int>(
-      fieldKey: 'id', title: 'ID', valueGetter: (i) => i.id),
+    fieldKey: 'id',
+    title: 'ID',
+    valueGetter: (i) => i.id,
+  ),
   TablexColumn<_Item, String>(
-      fieldKey: 'name', title: 'Name', valueGetter: (i) => i.name),
+    fieldKey: 'name',
+    title: 'Name',
+    valueGetter: (i) => i.name,
+  ),
 ];
 
 TablexRow<_Item> _row(_Item item) =>
@@ -87,12 +93,14 @@ void main() {
       expect(c.state.isInitialized, true);
     });
 
-    test('replaceRows with markInitialized: false does not mark initialized',
-        () {
-      final c = _ctrl();
-      c.replaceRows([_alice], rowBuilder: _row, markInitialized: false);
-      expect(c.state.isInitialized, false);
-    });
+    test(
+      'replaceRows with markInitialized: false does not mark initialized',
+      () {
+        final c = _ctrl();
+        c.replaceRows([_alice], rowBuilder: _row, markInitialized: false);
+        expect(c.state.isInitialized, false);
+      },
+    );
 
     test('appendRows adds to existing rows', () {
       final c = _ctrl();
@@ -331,7 +339,9 @@ void main() {
       final c = _ctrl();
       c.goToPage(3);
       const sort = TablexColumnSort(
-          field: 'name', direction: TablexSortDirection.ascending);
+        field: 'name',
+        direction: TablexSortDirection.ascending,
+      );
       c.setSort(sort);
       expect(c.state.query.sort, sort);
       expect(c.state.query.page, 1);
@@ -339,8 +349,12 @@ void main() {
 
     test('setSort null clears sort', () {
       final c = _ctrl();
-      c.setSort(const TablexColumnSort(
-          field: 'name', direction: TablexSortDirection.ascending));
+      c.setSort(
+        const TablexColumnSort(
+          field: 'name',
+          direction: TablexSortDirection.ascending,
+        ),
+      );
       c.setSort(null);
       expect(c.state.query.sort, isNull);
     });
@@ -718,25 +732,28 @@ void main() {
       expect(count, 1);
     });
 
-    test('prepend + removeLastRows simulates backward-scroll window eviction',
-        () {
-      final c = _ctrl();
-      c.replaceRows([_bob, _carol], rowBuilder: _row);
-      c.prependRows([_alice], rowBuilder: _row);
-      c.removeLastRows(1);
-      expect(c.rowCount, 2);
-      expect(c.getAllRowData(), [_alice, _bob]);
-    });
+    test(
+      'prepend + removeLastRows simulates backward-scroll window eviction',
+      () {
+        final c = _ctrl();
+        c.replaceRows([_bob, _carol], rowBuilder: _row);
+        c.prependRows([_alice], rowBuilder: _row);
+        c.removeLastRows(1);
+        expect(c.rowCount, 2);
+        expect(c.getAllRowData(), [_alice, _bob]);
+      },
+    );
 
     test(
-        'removeFirstRows + appendRows simulates forward-scroll window eviction',
-        () {
-      final c = _ctrl();
-      c.replaceRows([_alice, _bob], rowBuilder: _row);
-      c.removeFirstRows(1);
-      c.appendRows([_carol], rowBuilder: _row);
-      expect(c.rowCount, 2);
-      expect(c.getAllRowData(), [_bob, _carol]);
-    });
+      'removeFirstRows + appendRows simulates forward-scroll window eviction',
+      () {
+        final c = _ctrl();
+        c.replaceRows([_alice, _bob], rowBuilder: _row);
+        c.removeFirstRows(1);
+        c.appendRows([_carol], rowBuilder: _row);
+        expect(c.rowCount, 2);
+        expect(c.getAllRowData(), [_bob, _carol]);
+      },
+    );
   });
 }

@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+
 import 'package:pdf/widgets.dart' as pw;
 
 /// Configuration passed to [TablexController.exportToPdf] and

@@ -1,4 +1,5 @@
 import 'package:collection/collection.dart';
+
 import 'enums.dart';
 
 /// Identifies which column is sorted and in which direction.
@@ -117,15 +118,14 @@ class TablexQuery {
     Map<String, dynamic>? params,
     String? cursor,
     bool clearCursor = false,
-  }) =>
-      TablexQuery(
-        page: page ?? this.page,
-        pageSize: pageSize ?? this.pageSize,
-        sort: clearSort ? null : (sort ?? this.sort),
-        filters: filters ?? this.filters,
-        params: params ?? this.params,
-        cursor: clearCursor ? null : (cursor ?? this.cursor),
-      );
+  }) => TablexQuery(
+    page: page ?? this.page,
+    pageSize: pageSize ?? this.pageSize,
+    sort: clearSort ? null : (sort ?? this.sort),
+    filters: filters ?? this.filters,
+    params: params ?? this.params,
+    cursor: clearCursor ? null : (cursor ?? this.cursor),
+  );
 
   static const _eq = DeepCollectionEquality();
 
@@ -142,11 +142,11 @@ class TablexQuery {
 
   @override
   int get hashCode => Object.hash(
-        page,
-        pageSize,
-        sort,
-        _eq.hash(filters),
-        _eq.hash(params),
-        cursor,
-      );
+    page,
+    pageSize,
+    sort,
+    _eq.hash(filters),
+    _eq.hash(params),
+    cursor,
+  );
 }

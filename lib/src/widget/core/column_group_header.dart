@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../model/column.dart';
 import '../../model/enums.dart';
 import '../../theme/grid_theme_data.dart';
@@ -28,10 +29,12 @@ class TablexColumnGroupHeader<TRow> extends StatelessWidget {
 
   double _groupWidth(TablexColumnGroup group) {
     final fields = _leafFields(group);
-    return fields.where((f) {
-      final col = columns.where((c) => c.fieldKey == f).firstOrNull;
-      return col != null && !col.hide && !hiddenFields.contains(f);
-    }).fold<double>(0, (sum, f) => sum + _columnWidth(f));
+    return fields
+        .where((f) {
+          final col = columns.where((c) => c.fieldKey == f).firstOrNull;
+          return col != null && !col.hide && !hiddenFields.contains(f);
+        })
+        .fold<double>(0, (sum, f) => sum + _columnWidth(f));
   }
 
   List<String> _leafFields(TablexColumnGroup group) {
@@ -44,7 +47,9 @@ class TablexColumnGroupHeader<TRow> extends StatelessWidget {
     return Container(
       height: density.headerHeight,
       decoration: BoxDecoration(
-          color: theme.headerBackgroundColor, borderRadius: theme.borderRadius),
+        color: theme.headerBackgroundColor,
+        borderRadius: theme.borderRadius,
+      ),
       child: Row(
         children: groups.map((g) {
           final w = _groupWidth(g);

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tablex/tablex.dart';
 import 'package:tablex_example/domain/country.dart';
 import 'package:tablex_example/domain/fake_data.dart';
@@ -24,9 +24,8 @@ class _SelectPickerScreenState extends State<SelectPickerScreen> {
         children: [
           Text(
             'Select Picker',
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+            style: Theme.of(context).textTheme.titleLarge
+                ?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 4),
           Text(
@@ -47,7 +46,8 @@ class _SelectPickerScreenState extends State<SelectPickerScreen> {
                       label: Text(c.name),
                       deleteIcon: const Icon(Icons.close, size: 14),
                       onDeleted: () => setState(
-                          () => _selected.removeWhere((s) => s.code == c.code)),
+                        () => _selected.removeWhere((s) => s.code == c.code),
+                      ),
                     ),
                   )),
                   ActionChip(
@@ -80,9 +80,8 @@ class _SelectPickerScreenState extends State<SelectPickerScreen> {
                 children: [
                   Text(
                     '${_selected.length} countries selected',
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(fontWeight: FontWeight.w600),
                   ),
                   const Spacer(),
                   FilledButton.icon(

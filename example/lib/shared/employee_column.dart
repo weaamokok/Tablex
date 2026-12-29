@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tablex/tablex.dart';
 import 'package:tablex_example/domain/employee.dart';
 

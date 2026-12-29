@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:tablex_example/features/import_export/import_export_screen.dart';
 import 'package:tablex_example/features/infinite_scroll/infinite_scroll_screen.dart';
@@ -70,10 +70,7 @@ class _ExampleHomeState extends State<_ExampleHome> {
         onDestinationSelected: (i) => setState(() => _tabIndex = i),
         destinations: _tabs
             .map(
-              (t) => NavigationDestination(
-                icon: Icon(t.icon),
-                label: t.label,
-              ),
+              (t) => NavigationDestination(icon: Icon(t.icon), label: t.label),
             )
             .toList(),
       ),

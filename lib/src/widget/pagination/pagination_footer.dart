@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+
 import '../../controller/controller.dart';
 import '../../model/query.dart';
 import '../../model/response.dart';
@@ -256,7 +257,8 @@ class _TablexPaginationFooterState<T> extends State<TablexPaginationFooter<T>> {
       if (sortChanged && !widget.fetchWithSorting) return;
       if (paramsChanged && !widget.fetchWithFiltering) return;
 
-      final cacheInvalid = (sortChanged && widget.fetchWithSorting) ||
+      final cacheInvalid =
+          (sortChanged && widget.fetchWithSorting) ||
           prev.pageSize != q.pageSize ||
           (paramsChanged && widget.fetchWithFiltering);
 
@@ -390,8 +392,10 @@ class _TablexPaginationFooterState<T> extends State<TablexPaginationFooter<T>> {
       _totalRows = cached.totalRows;
       _totalPages = cached.totalPages;
       _cursorPage = targetPage;
-      widget.controller
-          .replaceRows(cached.items, rowBuilder: widget.rowBuilder);
+      widget.controller.replaceRows(
+        cached.items,
+        rowBuilder: widget.rowBuilder,
+      );
       if (mounted) setState(() {});
       return;
     }
@@ -548,8 +552,8 @@ class _TablexPaginationFooterState<T> extends State<TablexPaginationFooter<T>> {
 
         final hasNext = _cursorMode
             ? (_cursorHasMore ||
-                _cursorHistory.length > _cursorPage ||
-                page < _totalPages)
+                  _cursorHistory.length > _cursorPage ||
+                  page < _totalPages)
             : page < _totalPages;
 
         final info = TablexPaginationInfo(
@@ -625,9 +629,7 @@ class _DefaultPaginationFooter extends StatelessWidget {
           child: isLoading
               ? LinearProgressIndicator(
                   backgroundColor: Colors.transparent,
-                  color: Theme.of(context)
-                      .colorScheme
-                      .primary
+                  color: Theme.of(context).colorScheme.primary
                       .withValues(alpha: 0.6),
                 )
               : null,
@@ -635,9 +637,7 @@ class _DefaultPaginationFooter extends StatelessWidget {
         // Nav row
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          decoration: BoxDecoration(
-            color: theme.paginationBackgroundColor,
-          ),
+          decoration: BoxDecoration(color: theme.paginationBackgroundColor),
           child: Row(
             children: [
               // Page navigation — centred so the pill row sits in the middle
@@ -669,7 +669,11 @@ class _DefaultPaginationFooter extends StatelessWidget {
                           _PageJumpIndicator(info: info, totalPages: totalPages)
                         else
                           ..._buildPagePills(
-                              context, currentPage, totalPages, info),
+                            context,
+                            currentPage,
+                            totalPages,
+                            info,
+                          ),
                         const SizedBox(width: 4),
                         _NavButton(
                           label: tablexStrings(context).next,
@@ -753,18 +757,25 @@ class _DefaultPaginationFooter extends StatelessWidget {
     return [
       if (showLeading) ...[
         _PagePill(
-            page: 1, isActive: current == 1, onPressed: () => info.goToPage(1)),
+          page: 1,
+          isActive: current == 1,
+          onPressed: () => info.goToPage(1),
+        ),
         const _Ellipsis(),
       ],
       for (final p in pages)
         _PagePill(
-            page: p, isActive: p == current, onPressed: () => info.goToPage(p)),
+          page: p,
+          isActive: p == current,
+          onPressed: () => info.goToPage(p),
+        ),
       if (showTrailing) ...[
         const _Ellipsis(),
         _PagePill(
-            page: effectiveTotal,
-            isActive: effectiveTotal == current,
-            onPressed: () => info.goToPage(effectiveTotal)),
+          page: effectiveTotal,
+          isActive: effectiveTotal == current,
+          onPressed: () => info.goToPage(effectiveTotal),
+        ),
       ],
       if (showFrontierHint) const _Ellipsis(),
     ];
@@ -837,9 +848,9 @@ class _PagePill extends StatelessWidget {
     final label = Text(
       '$page',
       style: Theme.of(context).textTheme.labelSmall?.copyWith(
-            fontWeight: isActive ? FontWeight.w600 : FontWeight.normal,
-            color: isActive ? cs.onSurface : null,
-          ),
+        fontWeight: isActive ? FontWeight.w600 : FontWeight.normal,
+        color: isActive ? cs.onSurface : null,
+      ),
     );
 
     if (isActive) {
