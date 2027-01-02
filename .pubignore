@@ -8,3 +8,6 @@ data_grid_spec.md
 build/
 .dart_tool/
 coverage/
+
+# Extra screenshots not referenced by pubspec.yaml
+screenshots/web/web1-*.png
